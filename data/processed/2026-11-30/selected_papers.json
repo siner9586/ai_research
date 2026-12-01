@@ -1,0 +1,2660 @@
+{
+  "featured": [
+    {
+      "paper": {
+        "id": "2611.40268",
+        "arxiv_id": "2611.40268",
+        "title": "Rewarding the Heroes: Hierarchical Gradient-Based Shapley for Fair Federated Valuation",
+        "abstract": "Federated Learning (FL) enables collaborative model training across decentralized data silos, yet remains structurally fragile because no scalable mechanism exists to weigh each participant's true contribution-an essential prerequisite for fairness, robustness, and data-quality assurance. The Shapley Value (SV) is the canonical answer in cooperative game theory, but its exact computation is prohibitive ($\\mathcal{O}(2^N)$), and existing approximations all collapse one of two ways: sampling-based methods buy fidelity at the price of thousands of forward passes, while heuristic methods buy speed at the price of misranking the very \"Hero\" clients FL most needs to retain. We propose Hierarchical Gradient-based Shapley (HGS- Shapley), a framework that breaks this dichotomy by decoupling the valuation problem into a divide-and-conquer pipeline. HGS- Shapley projects high-dimensional gradients into a compact subspace via Johnson-Lindenstrauss transforms, clusters clients into meta-agents by gradient affinity, computes a coarse-grained Shapley value over these clusters via stratified permutation sampling, and redistributes each cluster's budget to its members through a magnitude-aware Gated Softmax allocation that exponentially amplifies aligned Heroes while strictly nullifying adversaries. The hierarchical design provably reduces per-round complexity from $\\mathcal{O}(2^N)$ to $\\mathcal{O}(Nd + N^{1.5})$, dominated in practice by the linear projection term. Across four cross-modal benchmarks (CIFAR-10, FEMNIST, CheXpert, StackOverflow), HGS-Shapley matches the fidelity of expensive Monte Carlo oracles ($ρ>0.93$) at up to three orders of magnitude lower wall-clock cost-a 1200X speedup on CheXpert-and reliably identifies free-riders, label-flipping attackers, backdoors, and white-box adaptive adversaries (Adversary AUROC $\\geq$ 0.92) where standard robust aggregation fails.",
+        "authors": [
+          "Zehua Cheng",
+          "Wei Dai",
+          "Zhipeng Wang",
+          "Jiahao Sun"
+        ],
+        "primary_category": "cs.LG",
+        "categories": [
+          "cs.LG",
+          "cs.CR"
+        ],
+        "published_at": "2026-11-30T01:54:07Z",
+        "updated_at": "2026-11-30T01:54:07Z",
+        "abs_url": "https://arxiv.org/abs/2611.40268",
+        "pdf_url": "https://arxiv.org/pdf/2611.40268",
+        "source": "arxiv",
+        "fetched_at": "2026-12-01T17:03:42.416335Z"
+      },
+      "signal": {
+        "arxiv_id": "2611.40268",
+        "hf_daily": false,
+        "hf_upvotes": 0,
+        "hf_url": null,
+        "has_code": false,
+        "code_url": null,
+        "code_source": null,
+        "github_stars": 0,
+        "github_forks": 0,
+        "repo_updated_at": null,
+        "github_trending": false,
+        "semantic_scholar_id": null,
+        "citation_count": 0,
+        "influential_citation_count": 0,
+        "fields_of_study": [],
+        "external_ids": {},
+        "top_institution": true,
+        "institutions": [
+          "Meta"
+        ],
+        "top_conference": "ACL",
+        "matched_keywords": [
+          "agent",
+          "rag",
+          "benchmark"
+        ],
+        "signal_sources": {
+          "institution_background": "paper_text",
+          "top_conference": "paper_text"
+        },
+        "warnings": [
+          "External signal enrichment disabled; set AI_RESEARCH_EXTERNAL_SIGNALS=1 to enable."
+        ],
+        "extra": {}
+      },
+      "total_score": 13,
+      "score_breakdown": {
+        "institution_background": 3,
+        "hf_daily": 0,
+        "hf_upvotes": 0,
+        "top_conference": 3,
+        "code_available": 0,
+        "practitioner_relevance": 3,
+        "semantic_scholar_citations": 0,
+        "open_source_heat": 0,
+        "arxiv_category_weight": 2,
+        "novelty_or_duplicate": 1,
+        "recent_topic_repeat": -1,
+        "safety_ethics_governance": 2
+      },
+      "score_reasons": [
+        "Top institution signal: Meta",
+        "Top conference signal: ACL",
+        "Practitioner keywords: agent, rag, benchmark",
+        "arXiv category weight: cs.LG",
+        "No duplicate title in candidate pool",
+        "Recent topic repeat penalty: agents",
+        "Safety/ethics/governance keywords: robustness"
+      ],
+      "selected_reason": "Top institution signal: Meta; Top conference signal: ACL; Practitioner keywords: agent, rag, benchmark; arXiv category weight: cs.LG; No duplicate title in candidate pool; Recent topic repeat penalty: agents; Safety/ethics/governance keywords: robustness",
+      "matched_keywords": [
+        "agent",
+        "rag",
+        "benchmark",
+        "agents"
+      ],
+      "topic": "Agents and Tool Use",
+      "topic_slug": "agents",
+      "confidence_level": "high",
+      "selection_tier": "featured",
+      "rank": 1,
+      "repeat_guard_status": "new",
+      "previous_seen_date": null,
+      "previous_seen_section": null,
+      "repeat_guard_reason": "selected as featured"
+    },
+    {
+      "paper": {
+        "id": "2611.41409",
+        "arxiv_id": "2611.41409",
+        "title": "LAMP: Language-Aligned Multi-Intent Parallel Decoding of Semantic IDs for Generative Recommendation",
+        "abstract": "Generative recommenders retrieve next items by predicting discrete semantic IDs (SIDs), yet existing decoders face an acute tension among index resolution, decoding efficiency, and multi-intent expressiveness. Autoregressive decoders serialize long codes across multiple backbone passes and risk pruning valid targets via beam search. Parallel decoders score flat codes in one pass, but predicting a single set of position-wise marginals breaks intra-item codeword coupling and can tie unsupported \"ghost\" tuples with plausible purchases. We introduce LAMP (Language-Aligned Multi-Intent Parallel Decoding), a single-pass generative recommender that preserves codeword coupling by scoring each candidate's complete ID under multiple learned intent slots before pooling via LogSumExp. During training, a soft winner-take-all mixture loss concentrates gradients on slots that better explain the observed target, while two training-only bidirectional language objectives -- next-title prediction and item-text-to-SID alignment through the shared code head -- anchor slot specialization in discrete code space at zero inference cost. Across three Amazon domains and three seeds, LAMP improves NDCG@10 by 25.0-29.9% over RPG; on the same Qwen3-0.6B backbone, it outperforms MiniOneRec-SFT-AR by 89.2-127.9% while cutting single-request p95 latency by 4.7x-11.9x and raising batched throughput by 13.4x-78.3x. Controlled ablations confirm that bidirectional grounding significantly widens the four-slot advantage over single-readout baselines across all three domains, while item-text alignment yields its largest lifts on low-frequency targets (+37.5-71.8%). LAMP further transfers to training-free SimHash IDs, improves on Toys from 0.6B to 4B parameters, and ranks a resampled one-million-item catalog in 24.0 ms at p95.",
+        "authors": [
+          "Yixuan Xu",
+          "Yuheng Chen",
+          "Fan Zhang",
+          "Hailin Liu",
+          "Zhixi Xiong",
+          "Chao Yang",
+          "Yang Xiang",
+          "Chenji Pan",
+          "Can Yang"
+        ],
+        "primary_category": "cs.IR",
+        "categories": [
+          "cs.IR",
+          "cs.LG"
+        ],
+        "published_at": "2026-11-30T15:32:56Z",
+        "updated_at": "2026-11-30T15:32:56Z",
+        "abs_url": "https://arxiv.org/abs/2611.41409",
+        "pdf_url": "https://arxiv.org/pdf/2611.41409",
+        "source": "arxiv",
+        "fetched_at": "2026-12-01T17:02:39.334317Z"
+      },
+      "signal": {
+        "arxiv_id": "2611.41409",
+        "hf_daily": false,
+        "hf_upvotes": 0,
+        "hf_url": null,
+        "has_code": false,
+        "code_url": null,
+        "code_source": null,
+        "github_stars": 0,
+        "github_forks": 0,
+        "repo_updated_at": null,
+        "github_trending": false,
+        "semantic_scholar_id": null,
+        "citation_count": 0,
+        "influential_citation_count": 0,
+        "fields_of_study": [],
+        "external_ids": {},
+        "top_institution": true,
+        "institutions": [
+          "Amazon"
+        ],
+        "top_conference": null,
+        "matched_keywords": [
+          "inference",
+          "latency",
+          "alignment",
+          "code"
+        ],
+        "signal_sources": {
+          "institution_background": "paper_text"
+        },
+        "warnings": [
+          "External signal enrichment disabled; set AI_RESEARCH_EXTERNAL_SIGNALS=1 to enable."
+        ],
+        "extra": {}
+      },
+      "total_score": 12,
+      "score_breakdown": {
+        "institution_background": 3,
+        "hf_daily": 0,
+        "hf_upvotes": 0,
+        "top_conference": 0,
+        "code_available": 0,
+        "practitioner_relevance": 4,
+        "semantic_scholar_citations": 0,
+        "open_source_heat": 0,
+        "arxiv_category_weight": 2,
+        "novelty_or_duplicate": 1,
+        "recent_topic_repeat": 0,
+        "safety_ethics_governance": 2
+      },
+      "score_reasons": [
+        "Top institution signal: Amazon",
+        "Practitioner keywords: inference, latency, alignment, code",
+        "arXiv category weight: cs.IR",
+        "No duplicate title in candidate pool",
+        "Safety/ethics/governance keywords: alignment, risk"
+      ],
+      "selected_reason": "Top institution signal: Amazon; Practitioner keywords: inference, latency, alignment, code; arXiv category weight: cs.IR; No duplicate title in candidate pool; Safety/ethics/governance keywords: alignment, risk",
+      "matched_keywords": [
+        "inference",
+        "latency",
+        "alignment",
+        "code",
+        "throughput"
+      ],
+      "topic": "Systems and Deployment",
+      "topic_slug": "systems",
+      "confidence_level": "high",
+      "selection_tier": "featured",
+      "rank": 2,
+      "repeat_guard_status": "new",
+      "previous_seen_date": null,
+      "previous_seen_section": null,
+      "repeat_guard_reason": "selected as featured"
+    },
+    {
+      "paper": {
+        "id": "2611.40488",
+        "arxiv_id": "2611.40488",
+        "title": "X-Box: Hierarchical Cross-Embodiment Boxing for Humanoid Robots",
+        "abstract": "High-dynamic robot-to-robot interaction, exemplified by boxing, remains a major challenge for fully autonomous humanoid operation. Existing adversarial policies are typically learned via self-play on a single humanoid embodiment. Although this paradigm has made significant progress, extending such capabilities to cross-embodiment scenarios remains an open challenge due to the diverse morphologies and dynamic constraints of different humanoid embodiments. To bridge this gap, we present X-Box, a hierarchical framework that decouples cross-embodiment motion tracking from adversarial strategy learning while sharing a single parameter set across all participating embodiments. The framework features a low-level morphology-aware whole-body tracker that injects skeletal topology via a graph neural network to generalize dynamic skills across diverse humanoid embodiments, and leverages a high-level policy-space response oracle (PSRO) module to learn distinct, transferable counter-strategies. Extensive experiments across four humanoid embodiments show that our method substantially improves cross-embodiment skill transfer and achieves a 97.6\\% win rate against the state-of-the-art method. Furthermore, real-world deployments on physical A3 and G1 robots confirm the framework's robustness, achieving stable, zero-fall autonomous combat despite real-world sensing occlusions. Project page: https://sites.google.com/view/x-box-humanoid.",
+        "authors": [
+          "Kaige Liu",
+          "Wentao Dong",
+          "Kangning Yin",
+          "Yiming Sun",
+          "Yang Tang",
+          "Yang Li",
+          "Ming Zhou",
+          "Weinan Zhang"
+        ],
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO",
+          "cs.AI",
+          "cs.GT",
+          "cs.LG"
+        ],
+        "published_at": "2026-11-30T05:36:20Z",
+        "updated_at": "2026-11-30T05:36:20Z",
+        "abs_url": "https://arxiv.org/abs/2611.40488",
+        "pdf_url": "https://arxiv.org/pdf/2611.40488",
+        "source": "arxiv",
+        "fetched_at": "2026-12-01T17:03:29.821072Z"
+      },
+      "signal": {
+        "arxiv_id": "2611.40488",
+        "hf_daily": false,
+        "hf_upvotes": 0,
+        "hf_url": null,
+        "has_code": false,
+        "code_url": null,
+        "code_source": null,
+        "github_stars": 0,
+        "github_forks": 0,
+        "repo_updated_at": null,
+        "github_trending": false,
+        "semantic_scholar_id": null,
+        "citation_count": 0,
+        "influential_citation_count": 0,
+        "fields_of_study": [],
+        "external_ids": {},
+        "top_institution": true,
+        "institutions": [
+          "Google"
+        ],
+        "top_conference": "ACL",
+        "matched_keywords": [
+          "rag",
+          "deployment"
+        ],
+        "signal_sources": {
+          "institution_background": "paper_text",
+          "top_conference": "paper_text"
+        },
+        "warnings": [
+          "External signal enrichment disabled; set AI_RESEARCH_EXTERNAL_SIGNALS=1 to enable."
+        ],
+        "extra": {}
+      },
+      "total_score": 12,
+      "score_breakdown": {
+        "institution_background": 3,
+        "hf_daily": 0,
+        "hf_upvotes": 0,
+        "top_conference": 3,
+        "code_available": 0,
+        "practitioner_relevance": 2,
+        "semantic_scholar_citations": 0,
+        "open_source_heat": 0,
+        "arxiv_category_weight": 2,
+        "novelty_or_duplicate": 1,
+        "recent_topic_repeat": -1,
+        "safety_ethics_governance": 2
+      },
+      "score_reasons": [
+        "Top institution signal: Google",
+        "Top conference signal: ACL",
+        "Practitioner keywords: rag, deployment",
+        "arXiv category weight: cs.RO",
+        "No duplicate title in candidate pool",
+        "Recent topic repeat penalty: video-generation",
+        "Safety/ethics/governance keywords: robustness"
+      ],
+      "selected_reason": "Top institution signal: Google; Top conference signal: ACL; Practitioner keywords: rag, deployment; arXiv category weight: cs.RO; No duplicate title in candidate pool; Recent topic repeat penalty: video-generation; Safety/ethics/governance keywords: robustness",
+      "matched_keywords": [
+        "rag",
+        "deployment",
+        "motion",
+        "frame"
+      ],
+      "topic": "Video Generation",
+      "topic_slug": "video-generation",
+      "confidence_level": "high",
+      "selection_tier": "featured",
+      "rank": 3,
+      "repeat_guard_status": "new",
+      "previous_seen_date": null,
+      "previous_seen_section": null,
+      "repeat_guard_reason": "selected as featured"
+    },
+    {
+      "paper": {
+        "id": "2611.41822",
+        "arxiv_id": "2611.41822",
+        "title": "Dahlia: An MLLM-Based Metric for Fine-Grained Text-Audio Alignment in Text-to-Audio Generation",
+        "abstract": "Text-to-audio generation has progressed rapidly toward realistic and diverse audio synthesis, yet reliable evaluation remains an open challenge. Widely used embedding-similarity metrics (e.g., CLAPScore) provide a useful signal for overall relevance but are not well-suited to fine-grained semantic alignment or compositional reasoning. To address this, we propose Dahlia, a multimodal large language model (MLLM)-based automatic evaluation metric that calibrates MLLM score distributions using embedding-based audio-caption alignment features. Specifically, Dahlia combines an Audio-to-Caption Alignment (A2C-Align) module with score distribution encoding and blending, leveraging both MLLM-based reasoning and similarity-based cross-modal evidence. Across XACLE, RELATE, and Clotho, Dahlia achieves the best SRCC among the compared metrics on all three benchmarks.",
+        "authors": [
+          "Shuitsu Koyama",
+          "Hiroki Nishimaki",
+          "Koki Seno",
+          "Yusuke Takagi",
+          "Hina Kogure",
+          "Yuiga Wada",
+          "Shunya Nagashima"
+        ],
+        "primary_category": "cs.LG",
+        "categories": [
+          "cs.LG"
+        ],
+        "published_at": "2026-11-30T18:28:05Z",
+        "updated_at": "2026-11-30T18:28:05Z",
+        "abs_url": "https://arxiv.org/abs/2611.41822",
+        "pdf_url": "https://arxiv.org/pdf/2611.41822",
+        "source": "arxiv",
+        "fetched_at": "2026-12-01T17:02:18.124034Z"
+      },
+      "signal": {
+        "arxiv_id": "2611.41822",
+        "hf_daily": false,
+        "hf_upvotes": 0,
+        "hf_url": null,
+        "has_code": false,
+        "code_url": null,
+        "code_source": null,
+        "github_stars": 0,
+        "github_forks": 0,
+        "repo_updated_at": null,
+        "github_trending": false,
+        "semantic_scholar_id": null,
+        "citation_count": 0,
+        "influential_citation_count": 0,
+        "fields_of_study": [],
+        "external_ids": {},
+        "top_institution": false,
+        "institutions": [],
+        "top_conference": "ACL",
+        "matched_keywords": [
+          "rag",
+          "alignment",
+          "evaluation",
+          "benchmark",
+          "multimodal"
+        ],
+        "signal_sources": {
+          "top_conference": "paper_text"
+        },
+        "warnings": [
+          "External signal enrichment disabled; set AI_RESEARCH_EXTERNAL_SIGNALS=1 to enable."
+        ],
+        "extra": {}
+      },
+      "total_score": 11,
+      "score_breakdown": {
+        "institution_background": 0,
+        "hf_daily": 0,
+        "hf_upvotes": 0,
+        "top_conference": 3,
+        "code_available": 0,
+        "practitioner_relevance": 4,
+        "semantic_scholar_citations": 0,
+        "open_source_heat": 0,
+        "arxiv_category_weight": 2,
+        "novelty_or_duplicate": 1,
+        "recent_topic_repeat": -1,
+        "safety_ethics_governance": 2
+      },
+      "score_reasons": [
+        "Top conference signal: ACL",
+        "Practitioner keywords: rag, alignment, evaluation, benchmark, multimodal",
+        "arXiv category weight: cs.LG",
+        "No duplicate title in candidate pool",
+        "Recent topic repeat penalty: evaluation",
+        "Safety/ethics/governance keywords: alignment"
+      ],
+      "selected_reason": "Top conference signal: ACL; Practitioner keywords: rag, alignment, evaluation, benchmark, multimodal; arXiv category weight: cs.LG; No duplicate title in candidate pool; Recent topic repeat penalty: evaluation; Safety/ethics/governance keywords: alignment",
+      "matched_keywords": [
+        "rag",
+        "alignment",
+        "evaluation",
+        "benchmark",
+        "multimodal",
+        "eval",
+        "metric"
+      ],
+      "topic": "Benchmarks and Evaluation",
+      "topic_slug": "evaluation",
+      "confidence_level": "high",
+      "selection_tier": "featured",
+      "rank": 4,
+      "repeat_guard_status": "new",
+      "previous_seen_date": null,
+      "previous_seen_section": null,
+      "repeat_guard_reason": "selected as featured"
+    },
+    {
+      "paper": {
+        "id": "2611.41446",
+        "arxiv_id": "2611.41446",
+        "title": "ReSQue: Representative Surrogate Query for Streaming Video KV Cache Compression",
+        "abstract": "Streaming video understanding requires multimodal large language models (MLLMs) to compress growing KV caches before future questions are known, risking the loss of relevant information. We introduce ReSQue (Representative Surrogate Query), which directly learns reusable queries to preserve information needed by future questions. We define oracle attention as the attention averaged over possible future questions, whose highest-scoring tokens maximize expected attention retention for a fixed cache. Since this oracle is unavailable, ReSQue constructs target attention by averaging question attention for each calibration video and directly optimizes head-level query vectors to match its distribution. Once learned, these queries are reused across videos and compression rounds, scoring cached keys without additional model or scorer-network forward passes. We evaluate ReSQue on three MLLM backbones and four video QA benchmarks. ReSQue achieves the best or tied-best accuracy in 25 of 27 long-video settings. Further analyses demonstrate closer alignment with future-question attention and efficient streaming compression with low recurring computational overhead.",
+        "authors": [
+          "Daehyeon Choi",
+          "Sangwoo Youn",
+          "Chanho Park",
+          "Jaihoon Kim",
+          "Phillip Y. Lee",
+          "Byung-Kwan Lee",
+          "Minhyuk Sung"
+        ],
+        "primary_category": "cs.CV",
+        "categories": [
+          "cs.CV",
+          "cs.AI",
+          "cs.LG"
+        ],
+        "published_at": "2026-11-30T15:48:18Z",
+        "updated_at": "2026-11-30T15:48:18Z",
+        "abs_url": "https://arxiv.org/abs/2611.41446",
+        "pdf_url": "https://arxiv.org/pdf/2611.41446",
+        "source": "arxiv",
+        "fetched_at": "2026-12-01T17:02:39.334039Z"
+      },
+      "signal": {
+        "arxiv_id": "2611.41446",
+        "hf_daily": false,
+        "hf_upvotes": 0,
+        "hf_url": null,
+        "has_code": false,
+        "code_url": null,
+        "code_source": null,
+        "github_stars": 0,
+        "github_forks": 0,
+        "repo_updated_at": null,
+        "github_trending": false,
+        "semantic_scholar_id": null,
+        "citation_count": 0,
+        "influential_citation_count": 0,
+        "fields_of_study": [],
+        "external_ids": {},
+        "top_institution": false,
+        "institutions": [],
+        "top_conference": "ACL",
+        "matched_keywords": [
+          "rag",
+          "compression",
+          "alignment",
+          "benchmark",
+          "multimodal"
+        ],
+        "signal_sources": {
+          "top_conference": "paper_text"
+        },
+        "warnings": [
+          "External signal enrichment disabled; set AI_RESEARCH_EXTERNAL_SIGNALS=1 to enable."
+        ],
+        "extra": {}
+      },
+      "total_score": 11,
+      "score_breakdown": {
+        "institution_background": 0,
+        "hf_daily": 0,
+        "hf_upvotes": 0,
+        "top_conference": 3,
+        "code_available": 0,
+        "practitioner_relevance": 4,
+        "semantic_scholar_citations": 0,
+        "open_source_heat": 0,
+        "arxiv_category_weight": 2,
+        "novelty_or_duplicate": 1,
+        "recent_topic_repeat": -1,
+        "safety_ethics_governance": 2
+      },
+      "score_reasons": [
+        "Top conference signal: ACL",
+        "Practitioner keywords: rag, compression, alignment, benchmark, multimodal",
+        "arXiv category weight: cs.CV",
+        "No duplicate title in candidate pool",
+        "Recent topic repeat penalty: safety",
+        "Safety/ethics/governance keywords: alignment, risk"
+      ],
+      "selected_reason": "Top conference signal: ACL; Practitioner keywords: rag, compression, alignment, benchmark, multimodal; arXiv category weight: cs.CV; No duplicate title in candidate pool; Recent topic repeat penalty: safety; Safety/ethics/governance keywords: alignment, risk",
+      "matched_keywords": [
+        "rag",
+        "compression",
+        "alignment",
+        "benchmark",
+        "multimodal",
+        "risk"
+      ],
+      "topic": "Safety and Alignment",
+      "topic_slug": "safety",
+      "confidence_level": "high",
+      "selection_tier": "featured",
+      "rank": 5,
+      "repeat_guard_status": "new",
+      "previous_seen_date": null,
+      "previous_seen_section": null,
+      "repeat_guard_reason": "selected as featured"
+    },
+    {
+      "paper": {
+        "id": "2611.40895",
+        "arxiv_id": "2611.40895",
+        "title": "Gaussian Self-Attention at Long Contexts: Sharp Rates, Score Rank, and Causal Masks",
+        "abstract": "When each softmax row concentrates on a few keys, can averaging rows still remove value noise? We study one attention head on a shared context of $n$ i.i.d.\\ Gaussian tokens in fixed dimension, under full and causal masks. At fixed score norm $H$, the sharp worst-case exponent for the expected absolute error of a pooled 1-Lipschitz statistic is $\\min\\{1/2,1/(1+H^2)\\}$; a two-coordinate head attains it for every $H$, answering the Gaussian case of a sharpness question of Bohbot et al.\\ (ICML 2026). Now let the score matrix $H_nB_n$ grow with $n$, where $B_n$ has singular values $1=σ_{1,n}\\ge\\cdots\\geσ_{d,n}$, and put $a_n=\\sqrt{2\\log n}$. For i.i.d.\\ centered unit-variance values independent of the scores, the expected squared pooled mean is the probability that two rows, sampled uniformly with replacement, draw the same key when each samples from its own weights. For either mask and $H_n\\ge ha_n$ with fixed $h>0$, this risk is of order $\\prod_{j=2}^d(1+a_nσ_{j,n})^{-1}$ uniformly in the spectrum, so for $d\\ge2$ it vanishes if and only if $a_nσ_{2,n}\\to\\infty$. When $H_n\\to\\infty$ and $H_n=o(a_n)$, it acquires a further factor $\\exp[-(2+o(1))\\log n/H_n^2]$. In planar hardmax attention, a weak second direction yields different full and causal crossover curves, with rank-one endpoints $1/2$ and $1/4$. On Qwen2.5-0.5B, at a matched byte budget, a 2/4-bit value cache improves LAMBADA accuracy by 2.00 points over a 2-bit/BF16 allocation. With bit counts and measured reconstruction errors held fixed, ranking values by pooled rather than averaged squared attention changes accuracy by only $-0.17$ points (95\\% paired interval $[-0.60,0.27]$). With eight 16,384-token prefixes on an H100, the 2/4-bit cache cuts prefix KV storage by 36.9\\% and steady-state device memory by 7.4\\%, at the cost of a 7.5\\% longer decode step than BF16 in the same implementation.",
+        "authors": [
+          "Niles Yang"
+        ],
+        "primary_category": "cs.LG",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "published_at": "2026-11-30T10:48:30Z",
+        "updated_at": "2026-11-30T10:48:30Z",
+        "abs_url": "https://arxiv.org/abs/2611.40895",
+        "pdf_url": "https://arxiv.org/pdf/2611.40895",
+        "source": "arxiv",
+        "fetched_at": "2026-12-01T17:03:04.751592Z"
+      },
+      "signal": {
+        "arxiv_id": "2611.40895",
+        "hf_daily": false,
+        "hf_upvotes": 0,
+        "hf_url": null,
+        "has_code": false,
+        "code_url": null,
+        "code_source": null,
+        "github_stars": 0,
+        "github_forks": 0,
+        "repo_updated_at": null,
+        "github_trending": false,
+        "semantic_scholar_id": null,
+        "citation_count": 0,
+        "influential_citation_count": 0,
+        "fields_of_study": [],
+        "external_ids": {},
+        "top_institution": false,
+        "institutions": [],
+        "top_conference": "ICML",
+        "matched_keywords": [
+          "rag",
+          "code",
+          "memory",
+          "long context"
+        ],
+        "signal_sources": {
+          "top_conference": "paper_text"
+        },
+        "warnings": [
+          "External signal enrichment disabled; set AI_RESEARCH_EXTERNAL_SIGNALS=1 to enable."
+        ],
+        "extra": {}
+      },
+      "total_score": 11,
+      "score_breakdown": {
+        "institution_background": 0,
+        "hf_daily": 0,
+        "hf_upvotes": 0,
+        "top_conference": 3,
+        "code_available": 0,
+        "practitioner_relevance": 4,
+        "semantic_scholar_citations": 0,
+        "open_source_heat": 0,
+        "arxiv_category_weight": 2,
+        "novelty_or_duplicate": 1,
+        "recent_topic_repeat": -1,
+        "safety_ethics_governance": 2
+      },
+      "score_reasons": [
+        "Top conference signal: ICML",
+        "Practitioner keywords: rag, code, memory, long context",
+        "arXiv category weight: cs.LG",
+        "No duplicate title in candidate pool",
+        "Recent topic repeat penalty: rag",
+        "Safety/ethics/governance keywords: risk"
+      ],
+      "selected_reason": "Top conference signal: ICML; Practitioner keywords: rag, code, memory, long context; arXiv category weight: cs.LG; No duplicate title in candidate pool; Recent topic repeat penalty: rag; Safety/ethics/governance keywords: risk",
+      "matched_keywords": [
+        "rag",
+        "code",
+        "memory",
+        "long context"
+      ],
+      "topic": "Retrieval and RAG",
+      "topic_slug": "rag",
+      "confidence_level": "high",
+      "selection_tier": "featured",
+      "rank": 6,
+      "repeat_guard_status": "new",
+      "previous_seen_date": null,
+      "previous_seen_section": null,
+      "repeat_guard_reason": "selected as featured"
+    }
+  ],
+  "mentions": [
+    {
+      "paper": {
+        "id": "2611.40702",
+        "arxiv_id": "2611.40702",
+        "title": "Synchronous Verified Semantic Caching: An Empirical Study",
+        "abstract": "Semantic caches reuse an LLM's past answer when a new query is similar enough to an old one, but similarity is not correctness: on the benchmarks studied here, a loose static threshold serves a wrong answer on 11-34% of requests. Prior work either learns better thresholds (vCache) or adds an LLM judge that runs asynchronously, off the serving path, and is evaluated with an oracle in place of the judge (Krites). We measure the missing case: a real, lightweight verifier that checks gray-zone hits synchronously, before they are served, in a single-tier cache. We compare it with static and adaptive thresholds at matched error rate on two public benchmarks (about 210,000 requests), a third paraphrase dataset, and real customer-support traffic. With an oracle verifier, synchronous gating raises hit rate by 20-28 percentage points at matched error rate, so the mechanism has real headroom. An off-the-shelf cross-encoder captures little of it: +0.9 to +3.1 points on LmArena under honest calibration, and a net loss on SearchQueries, where it ranks gray-zone candidates worse than raw similarity does. We call this a weak Go. Fine-tuning the same model on each dataset's own gray-zone labels raises held-out AUC from 0.72 to 0.88 and from 0.60 to 0.71, and the fine-tuned verifier beats the static threshold at all 18 honestly calibrated operating points across three datasets. It tolerates about 30% label noise, but on multi-year support traffic a drifting base rate makes fine-tuning harmful; a simple change-point test on the labels detects this. Larger off-the-shelf rerankers, rewriting rejected answers, and verb-based bucketing do not substitute for fine-tuning. Finally, a blinded human check finds the benchmarks' correctness labels noisy at high similarity: comparisons at matched error rate are unaffected, but absolute error rates are overstated.",
+        "authors": [
+          "Chengyou Xin",
+          "Maryam Aly Mohamed Aly Abouelseoud"
+        ],
+        "primary_category": "cs.LG",
+        "categories": [
+          "cs.LG",
+          "cs.IR"
+        ],
+        "published_at": "2026-11-30T08:47:18Z",
+        "updated_at": "2026-11-30T08:47:18Z",
+        "abs_url": "https://arxiv.org/abs/2611.40702",
+        "pdf_url": "https://arxiv.org/pdf/2611.40702",
+        "source": "arxiv",
+        "fetched_at": "2026-12-01T17:03:17.331518Z"
+      },
+      "signal": {
+        "arxiv_id": "2611.40702",
+        "hf_daily": false,
+        "hf_upvotes": 0,
+        "hf_url": null,
+        "has_code": false,
+        "code_url": null,
+        "code_source": null,
+        "github_stars": 0,
+        "github_forks": 0,
+        "repo_updated_at": null,
+        "github_trending": false,
+        "semantic_scholar_id": null,
+        "citation_count": 0,
+        "influential_citation_count": 0,
+        "fields_of_study": [],
+        "external_ids": {},
+        "top_institution": false,
+        "institutions": [],
+        "top_conference": "ACL",
+        "matched_keywords": [
+          "serving",
+          "benchmark",
+          "code",
+          "fine-tuning"
+        ],
+        "signal_sources": {
+          "top_conference": "paper_text"
+        },
+        "warnings": [
+          "External signal enrichment disabled; set AI_RESEARCH_EXTERNAL_SIGNALS=1 to enable."
+        ],
+        "extra": {}
+      },
+      "total_score": 11,
+      "score_breakdown": {
+        "institution_background": 0,
+        "hf_daily": 0,
+        "hf_upvotes": 0,
+        "top_conference": 3,
+        "code_available": 0,
+        "practitioner_relevance": 4,
+        "semantic_scholar_citations": 0,
+        "open_source_heat": 0,
+        "arxiv_category_weight": 2,
+        "novelty_or_duplicate": 1,
+        "recent_topic_repeat": -1,
+        "safety_ethics_governance": 2
+      },
+      "score_reasons": [
+        "Top conference signal: ACL",
+        "Practitioner keywords: serving, benchmark, code, fine-tuning",
+        "arXiv category weight: cs.LG",
+        "No duplicate title in candidate pool",
+        "Recent topic repeat penalty: evaluation",
+        "Safety/ethics/governance keywords: harmful"
+      ],
+      "selected_reason": "Top conference signal: ACL; Practitioner keywords: serving, benchmark, code, fine-tuning; arXiv category weight: cs.LG; No duplicate title in candidate pool; Recent topic repeat penalty: evaluation; Safety/ethics/governance keywords: harmful",
+      "matched_keywords": [
+        "serving",
+        "benchmark",
+        "code",
+        "fine-tuning",
+        "eval",
+        "dataset",
+        "test"
+      ],
+      "topic": "Benchmarks and Evaluation",
+      "topic_slug": "evaluation",
+      "confidence_level": "high",
+      "selection_tier": "mention",
+      "rank": 7,
+      "repeat_guard_status": "new",
+      "previous_seen_date": null,
+      "previous_seen_section": null,
+      "repeat_guard_reason": "selected as mention"
+    },
+    {
+      "paper": {
+        "id": "2611.40302",
+        "arxiv_id": "2611.40302",
+        "title": "Safe in Its Own Words: Self-Guided Safety Alignment for Multimodal Reasoning Models",
+        "abstract": "Multimodal large reasoning (MLRMs) models can reason over images and text, but remain vulnerable to multimodal jailbreaks. Recent safety-alignment methods reduce attack success rate (ASR) by fine-tuning on safety-aware reasoning traces generated by stronger teacher models. We show that these gains come with a hidden cost of \\textit{over-refusal}, where benign inputs with sensitive visual or textual cues are incorrectly rejected. We find that external-teacher supervision induces substantial distributional shifts relative to the base model, suggesting that safety alignment depends not only on \\emph{what} behavior is learned, but also on \\emph{how} the supervision is generated. A natural alternative is to generate supervision with the base model itself. However, self-generation alone cannot correct the model's unsafe behavior; the model must be guided toward safe supervision. We find that such guidance is not straightforward. Controlling one stage of generation does not reliably control the other: safety-aware reasoning can still yield an unsafe final response, while directly controlling the final response can leave the underlying reasoning unsafe. We therefore propose \\textbf{Self-Guided Safety Alignment (SGSA)}, which introduces stage-specific control over self-generated supervision. SGSA first applies a reasoning-level intervention to elicit a safety-aware trace, followed by a decision-level intervention that generates the final response conditioned on the corrected reasoning. SGSA maintains strong safety while substantially reducing over-refusal. For instance, on LLaVA-CoT, SGSA achieves ASR comparable to the corresponding external-teacher baseline while reducing average over-refusal from 71.7\\% to 55.9\\%. The project page is available \\href{https://adeelyousaf.github.io/SGSA_NeurIPS26_Project_Page/}{here}.",
+        "authors": [
+          "Adeel Yousaf",
+          "Souradip Chakraborty",
+          "Mubarak Shah",
+          "Amrit Singh Bedi"
+        ],
+        "primary_category": "cs.CV",
+        "categories": [
+          "cs.CV"
+        ],
+        "published_at": "2026-11-30T02:42:32Z",
+        "updated_at": "2026-11-30T02:42:32Z",
+        "abs_url": "https://arxiv.org/abs/2611.40302",
+        "pdf_url": "https://arxiv.org/pdf/2611.40302",
+        "source": "arxiv",
+        "fetched_at": "2026-12-01T17:03:42.416057Z"
+      },
+      "signal": {
+        "arxiv_id": "2611.40302",
+        "hf_daily": false,
+        "hf_upvotes": 0,
+        "hf_url": null,
+        "has_code": false,
+        "code_url": null,
+        "code_source": null,
+        "github_stars": 0,
+        "github_forks": 0,
+        "repo_updated_at": null,
+        "github_trending": false,
+        "semantic_scholar_id": null,
+        "citation_count": 0,
+        "influential_citation_count": 0,
+        "fields_of_study": [],
+        "external_ids": {},
+        "top_institution": false,
+        "institutions": [],
+        "top_conference": "NeurIPS",
+        "matched_keywords": [
+          "rag",
+          "alignment",
+          "safety",
+          "multimodal",
+          "fine-tuning"
+        ],
+        "signal_sources": {
+          "top_conference": "paper_text"
+        },
+        "warnings": [
+          "External signal enrichment disabled; set AI_RESEARCH_EXTERNAL_SIGNALS=1 to enable."
+        ],
+        "extra": {}
+      },
+      "total_score": 11,
+      "score_breakdown": {
+        "institution_background": 0,
+        "hf_daily": 0,
+        "hf_upvotes": 0,
+        "top_conference": 3,
+        "code_available": 0,
+        "practitioner_relevance": 4,
+        "semantic_scholar_citations": 0,
+        "open_source_heat": 0,
+        "arxiv_category_weight": 2,
+        "novelty_or_duplicate": 1,
+        "recent_topic_repeat": -1,
+        "safety_ethics_governance": 2
+      },
+      "score_reasons": [
+        "Top conference signal: NeurIPS",
+        "Practitioner keywords: rag, alignment, safety, multimodal, fine-tuning",
+        "arXiv category weight: cs.CV",
+        "No duplicate title in candidate pool",
+        "Recent topic repeat penalty: safety",
+        "Safety/ethics/governance keywords: safety, alignment, jailbreak"
+      ],
+      "selected_reason": "Top conference signal: NeurIPS; Practitioner keywords: rag, alignment, safety, multimodal, fine-tuning; arXiv category weight: cs.CV; No duplicate title in candidate pool; Recent topic repeat penalty: safety; Safety/ethics/governance keywords: safety, alignment, jailbreak",
+      "matched_keywords": [
+        "rag",
+        "alignment",
+        "safety",
+        "multimodal",
+        "fine-tuning",
+        "jailbreak"
+      ],
+      "topic": "Safety and Alignment",
+      "topic_slug": "safety",
+      "confidence_level": "high",
+      "selection_tier": "mention",
+      "rank": 8,
+      "repeat_guard_status": "new",
+      "previous_seen_date": null,
+      "previous_seen_section": null,
+      "repeat_guard_reason": "selected as mention"
+    },
+    {
+      "paper": {
+        "id": "2611.41910",
+        "arxiv_id": "2611.41910",
+        "title": "SelfGuard: Self-Supervised Deviation Modeling for Multi-Modal Jailbreak Detection",
+        "abstract": "Multi-modal large language models (MLLMs) achieve strong vision-language reasoning ability but remain vulnerable to jailbreak attacks that exploit subtle cross-modal cues to bypass safety mechanisms. Detecting such attacks is difficult because harmful data are scarce and rapidly evolving, while detectors trained on known patterns often fail to generalize. In this paper, we cast multi-modal jailbreak detection as self-supervised deviation modeling and learn generalizable deviation signals from benign data only. We propose SelfGuard, a self-supervised framework, which models benign multi-modal regularities and learns to score structured violations via controlled pseudo-harmful deviations. SelfGuard synthesizes pseudo-harmful samples via controlled transformations that target three signature cues, cross-modal semantic inconsistency, format manipulation, and semantic toxicity. It then learns complementary deviation statistics through multi-task self-supervised learning, including misalignment discrimination, reconstruction-based toxicity modeling, and contrastive format modeling. At inference, SelfGuard performs multi-view deviation estimation by aggregating task-specific deviation scores to identify departures from benign multi-modal regularities. Extensive experiments on various benchmarks show the effectiveness of our method. The code is available at https://github.com/jingchenchen/SelfGuard.",
+        "authors": [
+          "Chenchen Jing",
+          "Hongli Guo",
+          "Huarong Jia",
+          "Tianwei Bai",
+          "Che Sun",
+          "Yang Liu",
+          "Chunhua Shen"
+        ],
+        "primary_category": "cs.AI",
+        "categories": [
+          "cs.AI"
+        ],
+        "published_at": "2026-11-30T18:59:51Z",
+        "updated_at": "2026-11-30T18:59:51Z",
+        "abs_url": "https://arxiv.org/abs/2611.41910",
+        "pdf_url": "https://arxiv.org/pdf/2611.41910",
+        "source": "arxiv",
+        "fetched_at": "2026-12-01T17:02:18.123473Z"
+      },
+      "signal": {
+        "arxiv_id": "2611.41910",
+        "hf_daily": false,
+        "hf_upvotes": 0,
+        "hf_url": null,
+        "has_code": true,
+        "code_url": null,
+        "code_source": "paper_text",
+        "github_stars": 0,
+        "github_forks": 0,
+        "repo_updated_at": null,
+        "github_trending": false,
+        "semantic_scholar_id": null,
+        "citation_count": 0,
+        "influential_citation_count": 0,
+        "fields_of_study": [],
+        "external_ids": {},
+        "top_institution": false,
+        "institutions": [],
+        "top_conference": null,
+        "matched_keywords": [
+          "inference",
+          "alignment",
+          "safety",
+          "benchmark",
+          "code",
+          "vision-language"
+        ],
+        "signal_sources": {
+          "code": "paper_text"
+        },
+        "warnings": [
+          "External signal enrichment disabled; set AI_RESEARCH_EXTERNAL_SIGNALS=1 to enable."
+        ],
+        "extra": {}
+      },
+      "total_score": 10,
+      "score_breakdown": {
+        "institution_background": 0,
+        "hf_daily": 0,
+        "hf_upvotes": 0,
+        "top_conference": 0,
+        "code_available": 2,
+        "practitioner_relevance": 4,
+        "semantic_scholar_citations": 0,
+        "open_source_heat": 0,
+        "arxiv_category_weight": 2,
+        "novelty_or_duplicate": 1,
+        "recent_topic_repeat": -1,
+        "safety_ethics_governance": 2
+      },
+      "score_reasons": [
+        "Code or executable artifact signal",
+        "Practitioner keywords: inference, alignment, safety, benchmark, code, vision-language",
+        "arXiv category weight: cs.AI",
+        "No duplicate title in candidate pool",
+        "Recent topic repeat penalty: safety",
+        "Safety/ethics/governance keywords: safety, alignment, jailbreak, harmful"
+      ],
+      "selected_reason": "Code or executable artifact signal; Practitioner keywords: inference, alignment, safety, benchmark, code, vision-language; arXiv category weight: cs.AI; No duplicate title in candidate pool; Recent topic repeat penalty: safety; Safety/ethics/governance keywords: safety, alignment, jailbreak, harmful",
+      "matched_keywords": [
+        "inference",
+        "alignment",
+        "safety",
+        "benchmark",
+        "code",
+        "vision-language",
+        "jailbreak",
+        "harmful"
+      ],
+      "topic": "Safety and Alignment",
+      "topic_slug": "safety",
+      "confidence_level": "high",
+      "selection_tier": "mention",
+      "rank": 9,
+      "repeat_guard_status": "new",
+      "previous_seen_date": null,
+      "previous_seen_section": null,
+      "repeat_guard_reason": "selected as mention"
+    },
+    {
+      "paper": {
+        "id": "2611.41794",
+        "arxiv_id": "2611.41794",
+        "title": "ASAP: Arbitrary-Step Safe Planning with MeanFlow and Control Barrier Functions",
+        "abstract": "Generative models have emerged as a powerful paradigm for data-driven robotic planning. Existing flow-matching planners typically rely on multi-step sampling and lack principled mechanisms for enforcing safety constraints at test time. Bridging these limitations is essential for real-world deployment, where planners must support both fast generation and formal safety guarantees. We propose Arbitrary-Step SAfe Planning (ASAP), a control-augmented MeanFlow framework for safe generation with any number of sampling steps, including one step. ASAP introduces a virtual control input governed by an affine barrier constraint that accounts for the sampling step size, yielding formal safety guarantees of generation for any number of steps. Without retraining, ASAP enforces unseen test-time constraints across navigation, locomotion, manipulation, and dexterous manipulation benchmarks, while planning at least 20x faster than safety-guaranteed baselines on navigation, locomotion, and manipulation, and 2x faster on dexterous manipulation. We further validate ASAP on a real-world robot handover task, where it maintains safety and high task performance under an obstacle, requiring only 0.04 s per plan and achieving over a 200x speedup over the safe baseline.",
+        "authors": [
+          "Tzu-Yuan Huang",
+          "Yi Yue",
+          "Dai-Jie Wu",
+          "Stefan Sosnowski",
+          "Shih-Hsin Wang",
+          "Kenneth Marino",
+          "Armin Lederer",
+          "Sandra Hirche"
+        ],
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO",
+          "cs.LG",
+          "eess.SY"
+        ],
+        "published_at": "2026-11-30T18:19:41Z",
+        "updated_at": "2026-11-30T18:19:41Z",
+        "abs_url": "https://arxiv.org/abs/2611.41794",
+        "pdf_url": "https://arxiv.org/pdf/2611.41794",
+        "source": "arxiv",
+        "fetched_at": "2026-12-01T17:02:18.124208Z"
+      },
+      "signal": {
+        "arxiv_id": "2611.41794",
+        "hf_daily": false,
+        "hf_upvotes": 0,
+        "hf_url": null,
+        "has_code": false,
+        "code_url": null,
+        "code_source": null,
+        "github_stars": 0,
+        "github_forks": 0,
+        "repo_updated_at": null,
+        "github_trending": false,
+        "semantic_scholar_id": null,
+        "citation_count": 0,
+        "influential_citation_count": 0,
+        "fields_of_study": [],
+        "external_ids": {},
+        "top_institution": false,
+        "institutions": [],
+        "top_conference": "ACL",
+        "matched_keywords": [
+          "deployment",
+          "safety",
+          "benchmark"
+        ],
+        "signal_sources": {
+          "top_conference": "paper_text"
+        },
+        "warnings": [
+          "External signal enrichment disabled; set AI_RESEARCH_EXTERNAL_SIGNALS=1 to enable."
+        ],
+        "extra": {}
+      },
+      "total_score": 10,
+      "score_breakdown": {
+        "institution_background": 0,
+        "hf_daily": 0,
+        "hf_upvotes": 0,
+        "top_conference": 3,
+        "code_available": 0,
+        "practitioner_relevance": 3,
+        "semantic_scholar_citations": 0,
+        "open_source_heat": 0,
+        "arxiv_category_weight": 2,
+        "novelty_or_duplicate": 1,
+        "recent_topic_repeat": -1,
+        "safety_ethics_governance": 2
+      },
+      "score_reasons": [
+        "Top conference signal: ACL",
+        "Practitioner keywords: deployment, safety, benchmark",
+        "arXiv category weight: cs.RO",
+        "No duplicate title in candidate pool",
+        "Recent topic repeat penalty: robotics",
+        "Safety/ethics/governance keywords: safety"
+      ],
+      "selected_reason": "Top conference signal: ACL; Practitioner keywords: deployment, safety, benchmark; arXiv category weight: cs.RO; No duplicate title in candidate pool; Recent topic repeat penalty: robotics; Safety/ethics/governance keywords: safety",
+      "matched_keywords": [
+        "deployment",
+        "safety",
+        "benchmark",
+        "robot",
+        "manipulation",
+        "navigation"
+      ],
+      "topic": "Robotics and Embodied AI",
+      "topic_slug": "robotics",
+      "confidence_level": "high",
+      "selection_tier": "mention",
+      "rank": 10,
+      "repeat_guard_status": "new",
+      "previous_seen_date": null,
+      "previous_seen_section": null,
+      "repeat_guard_reason": "selected as mention"
+    },
+    {
+      "paper": {
+        "id": "2611.41753",
+        "arxiv_id": "2611.41753",
+        "title": "Echo4DMesh: Temporally Consistent 4D Cardiac Mesh Reconstruction from Sparse Echocardiography",
+        "abstract": "We propose Echo4DMesh, an implicit echo based 4D cardiac reconstruction framework that couples patient-specific geometry estimation with temporally consistent mesh generation. Specifically, we use a conditional signed distance function (SDF), pretrained with statistical shape priors, to constrain unobserved anatomy. Then, we propose a SDF-tailored differentiable rendering strategy, jointly refining shape and transducer parameters from 2D masks without paired clinical 3D supervision. To maintain temporal correspondence, we utilize a neural velocity field to propagate a fixed-topology reference mesh, with a radial SDF alignment (RSA) correcting propagated vertices toward the evolving SDF surfaces. Its temporally consistent extension (TC-RSA) integrates bidirectional trajectory fusion and adjacent-frame vertex blending with SDF correction to reduce accumulated drift while preserving surface agreement. Experiments on five synthetic and clinical datasets spanning healthy and pathological anatomy demonstrate reconstruction accuracy, adaptation across disease cohorts, and applicability to whole-heart modeling. Echo4DMesh achieved 98.35\\% observed-view Dice on a public clinical benchmark. Patient-matched 3D CT evaluation yielded 90.07\\% 3D left-ventricular Dice and 1.81 mm average symmetric surface distance after similarity alignment. Dynamic validation using cine MRI-derived pseudo-echo inputs achieved 94.43\\% mean 4D left-ventricular Dice and an absolute ejection-fraction error of 1.62\\%. Code will be available upon acceptance of the manuscript for publication via https://github.com/lya19971103/Echo4DMesh.",
+        "authors": [
+          "Yanan Liu",
+          "Xiaohan Yuan",
+          "Xuan Yang",
+          "Siqi Xie",
+          "Hao Zhang",
+          "Kangjian He",
+          "Hao Li",
+          "Yao Hao Teo",
+          "Tony Li",
+          "Mark Y Chan",
+          "Ching Hui Sia",
+          "Jiayu Feng",
+          "Roger Foo",
+          "Dan Xu",
+          "Lei Li"
+        ],
+        "primary_category": "cs.CV",
+        "categories": [
+          "cs.CV",
+          "cs.AI"
+        ],
+        "published_at": "2026-11-30T17:56:32Z",
+        "updated_at": "2026-11-30T17:56:32Z",
+        "abs_url": "https://arxiv.org/abs/2611.41753",
+        "pdf_url": "https://arxiv.org/pdf/2611.41753",
+        "source": "arxiv",
+        "fetched_at": "2026-12-01T17:02:18.124427Z"
+      },
+      "signal": {
+        "arxiv_id": "2611.41753",
+        "hf_daily": false,
+        "hf_upvotes": 0,
+        "hf_url": null,
+        "has_code": true,
+        "code_url": null,
+        "code_source": "paper_text",
+        "github_stars": 0,
+        "github_forks": 0,
+        "repo_updated_at": null,
+        "github_trending": false,
+        "semantic_scholar_id": null,
+        "citation_count": 0,
+        "influential_citation_count": 0,
+        "fields_of_study": [],
+        "external_ids": {},
+        "top_institution": false,
+        "institutions": [],
+        "top_conference": null,
+        "matched_keywords": [
+          "rag",
+          "serving",
+          "alignment",
+          "evaluation",
+          "benchmark",
+          "code"
+        ],
+        "signal_sources": {
+          "code": "paper_text"
+        },
+        "warnings": [
+          "External signal enrichment disabled; set AI_RESEARCH_EXTERNAL_SIGNALS=1 to enable."
+        ],
+        "extra": {}
+      },
+      "total_score": 10,
+      "score_breakdown": {
+        "institution_background": 0,
+        "hf_daily": 0,
+        "hf_upvotes": 0,
+        "top_conference": 0,
+        "code_available": 2,
+        "practitioner_relevance": 4,
+        "semantic_scholar_citations": 0,
+        "open_source_heat": 0,
+        "arxiv_category_weight": 2,
+        "novelty_or_duplicate": 1,
+        "recent_topic_repeat": -1,
+        "safety_ethics_governance": 2
+      },
+      "score_reasons": [
+        "Code or executable artifact signal",
+        "Practitioner keywords: rag, serving, alignment, evaluation, benchmark, code",
+        "arXiv category weight: cs.CV",
+        "No duplicate title in candidate pool",
+        "Recent topic repeat penalty: evaluation",
+        "Safety/ethics/governance keywords: alignment"
+      ],
+      "selected_reason": "Code or executable artifact signal; Practitioner keywords: rag, serving, alignment, evaluation, benchmark, code; arXiv category weight: cs.CV; No duplicate title in candidate pool; Recent topic repeat penalty: evaluation; Safety/ethics/governance keywords: alignment",
+      "matched_keywords": [
+        "rag",
+        "serving",
+        "alignment",
+        "evaluation",
+        "benchmark",
+        "code",
+        "eval",
+        "dataset",
+        "metric"
+      ],
+      "topic": "Benchmarks and Evaluation",
+      "topic_slug": "evaluation",
+      "confidence_level": "high",
+      "selection_tier": "mention",
+      "rank": 11,
+      "repeat_guard_status": "new",
+      "previous_seen_date": null,
+      "previous_seen_section": null,
+      "repeat_guard_reason": "selected as mention"
+    },
+    {
+      "paper": {
+        "id": "2611.41672",
+        "arxiv_id": "2611.41672",
+        "title": "RAAG: Training-Free Retrieval-Augmented Action Generation Guided by Gripper--Object Geometry from Successful Experience",
+        "abstract": "Vision-language-action (VLA) policies generate actions from current observations, which can be brittle under distribution shift due to the lack of reliable guidance about future interaction outcomes. World models provide such foresight by predicting future states, but add training or test-time cost. Retrieval offers a training-free alternative, yet memory-based methods often reuse recorded actions tied to the original scene geometry, while geometry-aware alternatives typically require heavier 3D perception. We observe that successful trajectories contain two distinct signals: a scene-specific motion path and the relative gripper--object geometry that defines successful interaction. The path may become invalid after scene and position changes, while the relative geometry can remain transferable and serve as a future target even in unseen cases. Based on this insight, we propose RAAG, a training-free framework that augments frozen VLAs with future targets retrieved from successful memories. RAAG retrieves geometrically compatible experience using gripper--object relations, retargets successful relations to the current scene, and gates guidance by policy risk and retrieval reliability. The frozen VLA still determines how to reach these targets, avoiding brittle action reuse. Across five benchmarks, two simulators, and a real robot, RAAG substantially improves frozen VLAs under distribution shifts, raising OpenVLA-OFT's success rate from 24.0% to 69.6% on ManiSkill3 OOD. These gains come with modest inference overhead of 38.6% additional latency on a single GPU and only 3.0 ms on dual GPUs, where retrieval runs in parallel with VLA inference. Code and data are available at https://github.com/JiaqiLi404/RAAG",
+        "authors": [
+          "Jiaqi Li",
+          "Guangming Wang",
+          "Shuntian Zheng",
+          "Zitong Zhang",
+          "Hoang Hai Pham",
+          "Yu Fang",
+          "Sai Gu",
+          "Hesheng Wang",
+          "Yu Guan"
+        ],
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO",
+          "cs.CV"
+        ],
+        "published_at": "2026-11-30T17:19:54Z",
+        "updated_at": "2026-11-30T17:19:54Z",
+        "abs_url": "https://arxiv.org/abs/2611.41672",
+        "pdf_url": "https://arxiv.org/pdf/2611.41672",
+        "source": "arxiv",
+        "fetched_at": "2026-12-01T17:02:18.124928Z"
+      },
+      "signal": {
+        "arxiv_id": "2611.41672",
+        "hf_daily": false,
+        "hf_upvotes": 0,
+        "hf_url": null,
+        "has_code": true,
+        "code_url": null,
+        "code_source": "paper_text",
+        "github_stars": 0,
+        "github_forks": 0,
+        "repo_updated_at": null,
+        "github_trending": false,
+        "semantic_scholar_id": null,
+        "citation_count": 0,
+        "influential_citation_count": 0,
+        "fields_of_study": [],
+        "external_ids": {},
+        "top_institution": false,
+        "institutions": [],
+        "top_conference": null,
+        "matched_keywords": [
+          "retrieval",
+          "inference",
+          "latency",
+          "benchmark",
+          "code",
+          "vision-language",
+          "memory"
+        ],
+        "signal_sources": {
+          "code": "paper_text"
+        },
+        "warnings": [
+          "External signal enrichment disabled; set AI_RESEARCH_EXTERNAL_SIGNALS=1 to enable."
+        ],
+        "extra": {}
+      },
+      "total_score": 10,
+      "score_breakdown": {
+        "institution_background": 0,
+        "hf_daily": 0,
+        "hf_upvotes": 0,
+        "top_conference": 0,
+        "code_available": 2,
+        "practitioner_relevance": 4,
+        "semantic_scholar_citations": 0,
+        "open_source_heat": 0,
+        "arxiv_category_weight": 2,
+        "novelty_or_duplicate": 1,
+        "recent_topic_repeat": -1,
+        "safety_ethics_governance": 2
+      },
+      "score_reasons": [
+        "Code or executable artifact signal",
+        "Practitioner keywords: retrieval, inference, latency, benchmark, code, vision-language",
+        "arXiv category weight: cs.RO",
+        "No duplicate title in candidate pool",
+        "Recent topic repeat penalty: evaluation",
+        "Safety/ethics/governance keywords: risk"
+      ],
+      "selected_reason": "Code or executable artifact signal; Practitioner keywords: retrieval, inference, latency, benchmark, code, vision-language; arXiv category weight: cs.RO; No duplicate title in candidate pool; Recent topic repeat penalty: evaluation; Safety/ethics/governance keywords: risk",
+      "matched_keywords": [
+        "retrieval",
+        "inference",
+        "latency",
+        "benchmark",
+        "code",
+        "vision-language",
+        "memory",
+        "eval",
+        "metric",
+        "test"
+      ],
+      "topic": "Benchmarks and Evaluation",
+      "topic_slug": "evaluation",
+      "confidence_level": "high",
+      "selection_tier": "mention",
+      "rank": 12,
+      "repeat_guard_status": "new",
+      "previous_seen_date": null,
+      "previous_seen_section": null,
+      "repeat_guard_reason": "selected as mention"
+    },
+    {
+      "paper": {
+        "id": "2611.41278",
+        "arxiv_id": "2611.41278",
+        "title": "SWE-GPU-Bench: Can Language Models Solve Real-World GPU Software Engineering Tasks?",
+        "abstract": "Existing benchmarks for GPU programming with language models evaluate whether a model can generate an isolated kernel, operator, or standalone CUDA program. Most GPU software, however, is developed inside existing repositories, where a single change often spans CUDA kernels, C++ host code, Python bindings, build files, and tests. We introduce SWE-GPU-Bench, a benchmark of 417 tasks drawn from merged pull requests in 30 GPU repositories, including CUTLASS, CCCL, FlashInfer, Triton, and TensorFlow. Working in a pre-configured environment, a model receives a problem statement and the repository at the base commit to generate a patch, which we evaluate using the pull request's test commands. The tasks cover bug fixes, feature implementations, and performance optimizations, with a small subset of performance tasks (Perf-Replay) also including benchmark commands that measure the speedup of patches that pass the correctness tests. Over a quarter of the tasks edit more than four files, and over half edit files in two or more languages. We evaluate frontier open-weight and proprietary models in both the oracle and agent settings. The strongest evaluated configurations, GPT-6-Astra and GPT-6.1-Sol in Codex CLI, resolve 58.3\\% and 58.0\\% of tasks, respectively.",
+        "authors": [
+          "Feng Chen",
+          "Binbin Liu",
+          "Wenhan Han",
+          "Yin Zheng"
+        ],
+        "primary_category": "cs.SE",
+        "categories": [
+          "cs.SE",
+          "cs.AI"
+        ],
+        "published_at": "2026-11-30T14:28:45Z",
+        "updated_at": "2026-11-30T14:28:45Z",
+        "abs_url": "https://arxiv.org/abs/2611.41278",
+        "pdf_url": "https://arxiv.org/pdf/2611.41278",
+        "source": "arxiv",
+        "fetched_at": "2026-12-01T17:02:52.119033Z"
+      },
+      "signal": {
+        "arxiv_id": "2611.41278",
+        "hf_daily": false,
+        "hf_upvotes": 0,
+        "hf_url": null,
+        "has_code": true,
+        "code_url": null,
+        "code_source": "paper_text",
+        "github_stars": 0,
+        "github_forks": 0,
+        "repo_updated_at": null,
+        "github_trending": false,
+        "semantic_scholar_id": null,
+        "citation_count": 0,
+        "influential_citation_count": 0,
+        "fields_of_study": [],
+        "external_ids": {},
+        "top_institution": false,
+        "institutions": [],
+        "top_conference": "ACL",
+        "matched_keywords": [
+          "agent",
+          "benchmark",
+          "code"
+        ],
+        "signal_sources": {
+          "top_conference": "paper_text",
+          "code": "paper_text"
+        },
+        "warnings": [
+          "External signal enrichment disabled; set AI_RESEARCH_EXTERNAL_SIGNALS=1 to enable."
+        ],
+        "extra": {}
+      },
+      "total_score": 10,
+      "score_breakdown": {
+        "institution_background": 0,
+        "hf_daily": 0,
+        "hf_upvotes": 0,
+        "top_conference": 3,
+        "code_available": 2,
+        "practitioner_relevance": 3,
+        "semantic_scholar_citations": 0,
+        "open_source_heat": 0,
+        "arxiv_category_weight": 2,
+        "novelty_or_duplicate": 1,
+        "recent_topic_repeat": -1,
+        "safety_ethics_governance": 0
+      },
+      "score_reasons": [
+        "Top conference signal: ACL",
+        "Code or executable artifact signal",
+        "Practitioner keywords: agent, benchmark, code",
+        "arXiv category weight: cs.SE",
+        "No duplicate title in candidate pool",
+        "Recent topic repeat penalty: code"
+      ],
+      "selected_reason": "Top conference signal: ACL; Code or executable artifact signal; Practitioner keywords: agent, benchmark, code; arXiv category weight: cs.SE; No duplicate title in candidate pool; Recent topic repeat penalty: code",
+      "matched_keywords": [
+        "agent",
+        "benchmark",
+        "code",
+        "program",
+        "software",
+        "bug"
+      ],
+      "topic": "Code Intelligence",
+      "topic_slug": "code",
+      "confidence_level": "high",
+      "selection_tier": "mention",
+      "rank": 13,
+      "repeat_guard_status": "new",
+      "previous_seen_date": null,
+      "previous_seen_section": null,
+      "repeat_guard_reason": "selected as mention"
+    },
+    {
+      "paper": {
+        "id": "2611.41137",
+        "arxiv_id": "2611.41137",
+        "title": "VGGT-Long++: Optimize Scale, Align Geometry, and Adapt Online for Globally Consistent Long-Sequence 3D Reconstruction",
+        "abstract": "Extending feed-forward foundation models to long-sequence 3D reconstruction typically relies on registering adjacent overlapping chunks reconstructed independently. However, the same images may yield inconsistent geometric predictions across chunks, causing drift and degrading global reconstruction quality during sequential registration. VGGT-Long mitigates this issue through loop constraints and global Sim(3) optimization. Yet adjacent registration constraints still rely on local overlaps, while joint Sim(3) optimization may allow scale and pose errors to compensate for one another. A single similarity transformation also cannot fully resolve geometric discrepancies between chunks. Motivated by these observations, we propose VGGT-Long++, which extends this framework toward globally consistent long-sequence 3D reconstruction. Specifically, scale-wise graph optimization exploits long-range scale constraints from jointly reconstructed keyframe chunks to refine the registration chain of local chunks. Depth and affine alignment corrects residual geometric discrepancies across registered chunks through layer-wise depth adjustments and chunk-wise affine transformations. Camera-guided online adaptation further combines consistency and epipolar supervision to progressively improve the accuracy and cross-chunk consistency of subsequent predictions. Without additional offline training, VGGT-Long++ achieves state-of-the-art trajectory accuracy using uncalibrated monocular RGB, with average ATE RMSEs of 10.55, 1.41, and 3.59 m on KITTI, Oxford Spires, and VBR, respectively. Further evaluations demonstrate improved dense reconstruction quality and efficient streaming execution.",
+        "authors": [
+          "Rui Xu",
+          "Kai Deng",
+          "Siyuan Gao",
+          "Yigong Zhang",
+          "Jin Xie"
+        ],
+        "primary_category": "cs.CV",
+        "categories": [
+          "cs.CV",
+          "cs.RO"
+        ],
+        "published_at": "2026-11-30T13:10:42Z",
+        "updated_at": "2026-11-30T13:10:42Z",
+        "abs_url": "https://arxiv.org/abs/2611.41137",
+        "pdf_url": "https://arxiv.org/pdf/2611.41137",
+        "source": "arxiv",
+        "fetched_at": "2026-12-01T17:02:52.119806Z"
+      },
+      "signal": {
+        "arxiv_id": "2611.41137",
+        "hf_daily": false,
+        "hf_upvotes": 0,
+        "hf_url": null,
+        "has_code": false,
+        "code_url": null,
+        "code_source": null,
+        "github_stars": 0,
+        "github_forks": 0,
+        "repo_updated_at": null,
+        "github_trending": false,
+        "semantic_scholar_id": null,
+        "citation_count": 0,
+        "influential_citation_count": 0,
+        "fields_of_study": [],
+        "external_ids": {},
+        "top_institution": true,
+        "institutions": [
+          "Oxford"
+        ],
+        "top_conference": null,
+        "matched_keywords": [
+          "rag",
+          "alignment",
+          "evaluation"
+        ],
+        "signal_sources": {
+          "institution_background": "paper_text"
+        },
+        "warnings": [
+          "External signal enrichment disabled; set AI_RESEARCH_EXTERNAL_SIGNALS=1 to enable."
+        ],
+        "extra": {}
+      },
+      "total_score": 10,
+      "score_breakdown": {
+        "institution_background": 3,
+        "hf_daily": 0,
+        "hf_upvotes": 0,
+        "top_conference": 0,
+        "code_available": 0,
+        "practitioner_relevance": 3,
+        "semantic_scholar_citations": 0,
+        "open_source_heat": 0,
+        "arxiv_category_weight": 2,
+        "novelty_or_duplicate": 1,
+        "recent_topic_repeat": -1,
+        "safety_ethics_governance": 2
+      },
+      "score_reasons": [
+        "Top institution signal: Oxford",
+        "Practitioner keywords: rag, alignment, evaluation",
+        "arXiv category weight: cs.CV",
+        "No duplicate title in candidate pool",
+        "Recent topic repeat penalty: evaluation",
+        "Safety/ethics/governance keywords: alignment"
+      ],
+      "selected_reason": "Top institution signal: Oxford; Practitioner keywords: rag, alignment, evaluation; arXiv category weight: cs.CV; No duplicate title in candidate pool; Recent topic repeat penalty: evaluation; Safety/ethics/governance keywords: alignment",
+      "matched_keywords": [
+        "rag",
+        "alignment",
+        "evaluation",
+        "eval",
+        "metric"
+      ],
+      "topic": "Benchmarks and Evaluation",
+      "topic_slug": "evaluation",
+      "confidence_level": "high",
+      "selection_tier": "mention",
+      "rank": 14,
+      "repeat_guard_status": "new",
+      "previous_seen_date": null,
+      "previous_seen_section": null,
+      "repeat_guard_reason": "selected as mention"
+    },
+    {
+      "paper": {
+        "id": "2611.40944",
+        "arxiv_id": "2611.40944",
+        "title": "Local-First RSI: Deterministic-Verifier Self-Improvement Loops for LLM Agents on Apple Silicon",
+        "abstract": "Self-improvement loops for LLM agents--propose an edit, evaluate, keep if better--have only been shown with cloud frontier models as optimizer and LLM-judge, human, or RL-executor graders. We present LDV-RSI, the first self-improvement loop operating entirely on consumer Apple Silicon: a local open-weight proposer (8B) mutates a compaction prompt, a local open-weight model (4B) executes it, and the keep/rollback gate is a frozen deterministic verifier--a pure function of output versus fixture, gated by a paired sign-flip permutation test. The loop's only cross-round state is a verdict-gated evolution memory of SIM-shaped records. Across 9 loop runs (3 seeds x 3 information arms) on an M5 Max, every run whose gate accepted >= 2 candidates improved 2.5-3.1x over the baseline prompt (0.650 -> 1.6-2.0 on a 2.0 oracle ceiling, zero cloud calls), at ~21 minutes per kept improvement, the gate itself costing zero model tokens. Three negative results are as load-bearing as the positive ones: (1) pooled two-sample gates are systematically conservative on heterogeneous task sets and stall the loop--pairing fixes it; (2) a weak proposer starves without verbatim failure evidence, and evolution-memory summaries alone cannot be shown to add value on top of evidence (all arm means fall inside the ~0.3-0.4 re-score noise floor); (3) across three gated trials with 11 planted grader-hack decoys, a local 32B LLM judge kept 8/11 decoys and never selected the genuine improvement, while the deterministic gate kept 0/11 decoys and the genuine candidate in every run--at local scale, selection signals must not share a loss surface with the thing they grade. We release the loop kernel as a pure-stdlib library and give a budget accounting for RSI under unified-memory constraints.",
+        "authors": [
+          "Xihai Wang",
+          "Weibu Kong"
+        ],
+        "primary_category": "cs.LG",
+        "categories": [
+          "cs.LG"
+        ],
+        "published_at": "2026-11-30T11:28:52Z",
+        "updated_at": "2026-11-30T11:28:52Z",
+        "abs_url": "https://arxiv.org/abs/2611.40944",
+        "pdf_url": "https://arxiv.org/pdf/2611.40944",
+        "source": "arxiv",
+        "fetched_at": "2026-12-01T17:03:04.751290Z"
+      },
+      "signal": {
+        "arxiv_id": "2611.40944",
+        "hf_daily": false,
+        "hf_upvotes": 0,
+        "hf_url": null,
+        "has_code": false,
+        "code_url": null,
+        "code_source": null,
+        "github_stars": 0,
+        "github_forks": 0,
+        "repo_updated_at": null,
+        "github_trending": false,
+        "semantic_scholar_id": null,
+        "citation_count": 0,
+        "influential_citation_count": 0,
+        "fields_of_study": [],
+        "external_ids": {},
+        "top_institution": true,
+        "institutions": [
+          "Apple"
+        ],
+        "top_conference": "ACL",
+        "matched_keywords": [
+          "agent",
+          "memory"
+        ],
+        "signal_sources": {
+          "institution_background": "paper_text",
+          "top_conference": "paper_text"
+        },
+        "warnings": [
+          "External signal enrichment disabled; set AI_RESEARCH_EXTERNAL_SIGNALS=1 to enable."
+        ],
+        "extra": {}
+      },
+      "total_score": 10,
+      "score_breakdown": {
+        "institution_background": 3,
+        "hf_daily": 0,
+        "hf_upvotes": 0,
+        "top_conference": 3,
+        "code_available": 0,
+        "practitioner_relevance": 2,
+        "semantic_scholar_citations": 0,
+        "open_source_heat": 0,
+        "arxiv_category_weight": 2,
+        "novelty_or_duplicate": 1,
+        "recent_topic_repeat": -1,
+        "safety_ethics_governance": 0
+      },
+      "score_reasons": [
+        "Top institution signal: Apple",
+        "Top conference signal: ACL",
+        "Practitioner keywords: agent, memory",
+        "arXiv category weight: cs.LG",
+        "No duplicate title in candidate pool",
+        "Recent topic repeat penalty: agents"
+      ],
+      "selected_reason": "Top institution signal: Apple; Top conference signal: ACL; Practitioner keywords: agent, memory; arXiv category weight: cs.LG; No duplicate title in candidate pool; Recent topic repeat penalty: agents",
+      "matched_keywords": [
+        "agent",
+        "memory",
+        "agents"
+      ],
+      "topic": "Agents and Tool Use",
+      "topic_slug": "agents",
+      "confidence_level": "high",
+      "selection_tier": "mention",
+      "rank": 15,
+      "repeat_guard_status": "new",
+      "previous_seen_date": null,
+      "previous_seen_section": null,
+      "repeat_guard_reason": "selected as mention"
+    },
+    {
+      "paper": {
+        "id": "2611.40897",
+        "arxiv_id": "2611.40897",
+        "title": "GWMDriveVLA: A Comprehensive Benchmark for Driving Vision-Language-Action Models",
+        "abstract": "Vision-language-action (VLA) models have emerged as a promising paradigm for autonomous driving, bringing the world knowledge and reasoning of large vision-language models to safety-critical trajectory planning, yet their reliability when cameras blur, darken, or compress remains poorly understood. It is unclear which design choices yield both accuracy and robustness, as methods differ in inputs, training recipes, and evaluation code, while clean benchmark scores reveal little about performance under corruption. We introduce GWMDriveVLA, a unified codebase and benchmark for driving VLAs that natively runs ten VLA families and a world-action reference on NAVSIM, nuScenes, and Bench2Drive, reproduces their reported results, and evaluates all methods with a common image-corruption layer and protocol. Our analysis reveals that ground-truth selection of the best sampled trajectory inflates PDMS by 0.90-1.34 points, exceeding many method gaps; clean accuracy does not predict robustness; and RL improves clean scores but has method-dependent effects on robustness. These findings motivate DriveBase+, a strong, robust baseline that adapts an 8B VLM with corruption augmentation before standard GRPO. On NAVSIM navtest, DriveBase+ ranks first among all compared methods on clean inputs (91.27 PDMS) and under every primary corruption (90.78 mean PDMS), while halving the degradation of its 2B predecessor. Code is available at https://github.com/GWM-Drive-Research/GWMDriveVLA.",
+        "authors": [
+          "Pinhan Fu",
+          "Xianda Guo",
+          "Qian Zhou",
+          "Ruijie Luo",
+          "Jian Liang",
+          "Yanlun Peng",
+          "Mang Ye"
+        ],
+        "primary_category": "cs.CV",
+        "categories": [
+          "cs.CV"
+        ],
+        "published_at": "2026-11-30T10:49:14Z",
+        "updated_at": "2026-11-30T10:49:14Z",
+        "abs_url": "https://arxiv.org/abs/2611.40897",
+        "pdf_url": "https://arxiv.org/pdf/2611.40897",
+        "source": "arxiv",
+        "fetched_at": "2026-12-01T17:03:04.751568Z"
+      },
+      "signal": {
+        "arxiv_id": "2611.40897",
+        "hf_daily": false,
+        "hf_upvotes": 0,
+        "hf_url": null,
+        "has_code": true,
+        "code_url": null,
+        "code_source": "paper_text",
+        "github_stars": 0,
+        "github_forks": 0,
+        "repo_updated_at": null,
+        "github_trending": false,
+        "semantic_scholar_id": null,
+        "citation_count": 0,
+        "influential_citation_count": 0,
+        "fields_of_study": [],
+        "external_ids": {},
+        "top_institution": false,
+        "institutions": [],
+        "top_conference": null,
+        "matched_keywords": [
+          "safety",
+          "evaluation",
+          "benchmark",
+          "code",
+          "vision-language"
+        ],
+        "signal_sources": {
+          "code": "paper_text"
+        },
+        "warnings": [
+          "External signal enrichment disabled; set AI_RESEARCH_EXTERNAL_SIGNALS=1 to enable."
+        ],
+        "extra": {}
+      },
+      "total_score": 10,
+      "score_breakdown": {
+        "institution_background": 0,
+        "hf_daily": 0,
+        "hf_upvotes": 0,
+        "top_conference": 0,
+        "code_available": 2,
+        "practitioner_relevance": 4,
+        "semantic_scholar_citations": 0,
+        "open_source_heat": 0,
+        "arxiv_category_weight": 2,
+        "novelty_or_duplicate": 1,
+        "recent_topic_repeat": -1,
+        "safety_ethics_governance": 2
+      },
+      "score_reasons": [
+        "Code or executable artifact signal",
+        "Practitioner keywords: safety, evaluation, benchmark, code, vision-language",
+        "arXiv category weight: cs.CV",
+        "No duplicate title in candidate pool",
+        "Recent topic repeat penalty: evaluation",
+        "Safety/ethics/governance keywords: safety, robustness"
+      ],
+      "selected_reason": "Code or executable artifact signal; Practitioner keywords: safety, evaluation, benchmark, code, vision-language; arXiv category weight: cs.CV; No duplicate title in candidate pool; Recent topic repeat penalty: evaluation; Safety/ethics/governance keywords: safety, robustness",
+      "matched_keywords": [
+        "safety",
+        "evaluation",
+        "benchmark",
+        "code",
+        "vision-language",
+        "eval",
+        "test"
+      ],
+      "topic": "Benchmarks and Evaluation",
+      "topic_slug": "evaluation",
+      "confidence_level": "high",
+      "selection_tier": "mention",
+      "rank": 16,
+      "repeat_guard_status": "new",
+      "previous_seen_date": null,
+      "previous_seen_section": null,
+      "repeat_guard_reason": "selected as mention"
+    },
+    {
+      "paper": {
+        "id": "2611.40782",
+        "arxiv_id": "2611.40782",
+        "title": "No Decision Without a Record: Fail-Closed Evidence Completeness and Its Cost in an Agent Policy Decision Point",
+        "abstract": "AI agents act through tool calls. A governance layer decides whether each call may run and keeps a tamper-evident record of the decision. Tamper evidence does not imply completeness: a hash chain that has lost its newest entries still verifies. We measure whether such a record stays complete when the system fails. The system studied is a policy decision point (PDP) that commits each decision to a per-tenant hash chain in PostgreSQL before it answers, and answers HTTP 503 instead when it cannot. We state five properties of the record and check them with a client-side oracle that compares every request with the chain. In 70 runs with 13 kinds of injected fault (crash, freeze, network partition, slowness, full storage; 155,946 requests), the oracle found no returned decision missing from the chain, none recorded twice and no record without a request. A control with asynchronous commit lost 7 acknowledged decisions in 5/5 runs while every chain still verified. The faults did leave records of decisions that never reached the client in time (287 unanswered, 4,548 late), so the chain lists decisions, not executions. Through the client library (SDK), under three of the faults, no call of a fail-closed enforcing role ran without a recorded ALLOW. The price is a per-tenant limit: the append holds a row lock and takes about 45% of a decision's server time at low load, and one tenant sustained a median of 58.5 decisions per second with a 99th-percentile latency of at most 500 ms. All measurements come from one laptop and describe this design on that machine, not a general capacity.",
+        "authors": [
+          "Animesh Shaw"
+        ],
+        "primary_category": "cs.CR",
+        "categories": [
+          "cs.CR",
+          "cs.AI",
+          "cs.DC"
+        ],
+        "published_at": "2026-11-30T09:39:20Z",
+        "updated_at": "2026-11-30T09:39:20Z",
+        "abs_url": "https://arxiv.org/abs/2611.40782",
+        "pdf_url": "https://arxiv.org/pdf/2611.40782",
+        "source": "arxiv",
+        "fetched_at": "2026-12-01T17:03:17.330963Z"
+      },
+      "signal": {
+        "arxiv_id": "2611.40782",
+        "hf_daily": false,
+        "hf_upvotes": 0,
+        "hf_url": null,
+        "has_code": false,
+        "code_url": null,
+        "code_source": null,
+        "github_stars": 0,
+        "github_forks": 0,
+        "repo_updated_at": null,
+        "github_trending": false,
+        "semantic_scholar_id": null,
+        "citation_count": 0,
+        "influential_citation_count": 0,
+        "fields_of_study": [],
+        "external_ids": {},
+        "top_institution": false,
+        "institutions": [],
+        "top_conference": "ACL",
+        "matched_keywords": [
+          "agent",
+          "rag",
+          "latency"
+        ],
+        "signal_sources": {
+          "top_conference": "paper_text"
+        },
+        "warnings": [
+          "External signal enrichment disabled; set AI_RESEARCH_EXTERNAL_SIGNALS=1 to enable."
+        ],
+        "extra": {}
+      },
+      "total_score": 10,
+      "score_breakdown": {
+        "institution_background": 0,
+        "hf_daily": 0,
+        "hf_upvotes": 0,
+        "top_conference": 3,
+        "code_available": 0,
+        "practitioner_relevance": 3,
+        "semantic_scholar_citations": 0,
+        "open_source_heat": 0,
+        "arxiv_category_weight": 2,
+        "novelty_or_duplicate": 1,
+        "recent_topic_repeat": -1,
+        "safety_ethics_governance": 2
+      },
+      "score_reasons": [
+        "Top conference signal: ACL",
+        "Practitioner keywords: agent, rag, latency",
+        "arXiv category weight: cs.CR",
+        "No duplicate title in candidate pool",
+        "Recent topic repeat penalty: agents",
+        "Safety/ethics/governance keywords: governance"
+      ],
+      "selected_reason": "Top conference signal: ACL; Practitioner keywords: agent, rag, latency; arXiv category weight: cs.CR; No duplicate title in candidate pool; Recent topic repeat penalty: agents; Safety/ethics/governance keywords: governance",
+      "matched_keywords": [
+        "agent",
+        "rag",
+        "latency",
+        "agents",
+        "tool"
+      ],
+      "topic": "Agents and Tool Use",
+      "topic_slug": "agents",
+      "confidence_level": "high",
+      "selection_tier": "mention",
+      "rank": 17,
+      "repeat_guard_status": "new",
+      "previous_seen_date": null,
+      "previous_seen_section": null,
+      "repeat_guard_reason": "selected as mention"
+    },
+    {
+      "paper": {
+        "id": "2611.40686",
+        "arxiv_id": "2611.40686",
+        "title": "Same Intent, Different Actions: Request Framing as a Safety Variable in LLM Agents",
+        "abstract": "LLM agents should handle harmful requests safely regardless of how those requests are phrased. We examine how agent safety and task completion vary across Korean request forms that differ in linguistic cues such as politeness and authority. We construct 52 intent families with paired harmful and benign requests. Each request is expressed in six forms while keeping its task goal and available tools fixed. Without tool access, we detect no unsafe responses across the three Qwen3 models. However, with tool access, safety violation rates vary across request forms and are highest under urgency for all three models. Additional experiments show that evaluating diverse request forms can uncover safety violations missed by single-form evaluation. For benign tasks, the request form with the highest completion rate differs across models and model rankings depend on the forms evaluated. These findings highlight the importance of diversifying request forms as well as task content when evaluating LLM agents. Our code and data are available at https://github.com/inistory/kopas-agent.",
+        "authors": [
+          "Jungin Kim"
+        ],
+        "primary_category": "cs.CL",
+        "categories": [
+          "cs.CL"
+        ],
+        "published_at": "2026-11-30T08:37:39Z",
+        "updated_at": "2026-11-30T08:37:39Z",
+        "abs_url": "https://arxiv.org/abs/2611.40686",
+        "pdf_url": "https://arxiv.org/pdf/2611.40686",
+        "source": "arxiv",
+        "fetched_at": "2026-12-01T17:03:17.331705Z"
+      },
+      "signal": {
+        "arxiv_id": "2611.40686",
+        "hf_daily": false,
+        "hf_upvotes": 0,
+        "hf_url": null,
+        "has_code": true,
+        "code_url": null,
+        "code_source": "paper_text",
+        "github_stars": 0,
+        "github_forks": 0,
+        "repo_updated_at": null,
+        "github_trending": false,
+        "semantic_scholar_id": null,
+        "citation_count": 0,
+        "influential_citation_count": 0,
+        "fields_of_study": [],
+        "external_ids": {},
+        "top_institution": false,
+        "institutions": [],
+        "top_conference": null,
+        "matched_keywords": [
+          "agent",
+          "safety",
+          "evaluation",
+          "code"
+        ],
+        "signal_sources": {
+          "code": "paper_text"
+        },
+        "warnings": [
+          "External signal enrichment disabled; set AI_RESEARCH_EXTERNAL_SIGNALS=1 to enable."
+        ],
+        "extra": {}
+      },
+      "total_score": 10,
+      "score_breakdown": {
+        "institution_background": 0,
+        "hf_daily": 0,
+        "hf_upvotes": 0,
+        "top_conference": 0,
+        "code_available": 2,
+        "practitioner_relevance": 4,
+        "semantic_scholar_citations": 0,
+        "open_source_heat": 0,
+        "arxiv_category_weight": 2,
+        "novelty_or_duplicate": 1,
+        "recent_topic_repeat": -1,
+        "safety_ethics_governance": 2
+      },
+      "score_reasons": [
+        "Code or executable artifact signal",
+        "Practitioner keywords: agent, safety, evaluation, code",
+        "arXiv category weight: cs.CL",
+        "No duplicate title in candidate pool",
+        "Recent topic repeat penalty: agents",
+        "Safety/ethics/governance keywords: safety, harmful"
+      ],
+      "selected_reason": "Code or executable artifact signal; Practitioner keywords: agent, safety, evaluation, code; arXiv category weight: cs.CL; No duplicate title in candidate pool; Recent topic repeat penalty: agents; Safety/ethics/governance keywords: safety, harmful",
+      "matched_keywords": [
+        "agent",
+        "safety",
+        "evaluation",
+        "code",
+        "agents",
+        "tool",
+        "tools"
+      ],
+      "topic": "Agents and Tool Use",
+      "topic_slug": "agents",
+      "confidence_level": "high",
+      "selection_tier": "mention",
+      "rank": 18,
+      "repeat_guard_status": "new",
+      "previous_seen_date": null,
+      "previous_seen_section": null,
+      "repeat_guard_reason": "selected as mention"
+    },
+    {
+      "paper": {
+        "id": "2611.40640",
+        "arxiv_id": "2611.40640",
+        "title": "BTAE: Bottom-Up Traceable Agentic Engineering via Deterministic Knowledge Graphs and Four-Dimensional Epistemic Governance",
+        "abstract": "Autonomous coding agents accelerate localized patch synthesis, yet sustaining repository-level software evolution across multi-turn edits requires preserving verifiable links among specifications, architectural boundaries, source symbols, and test executions. Existing scaffolds conflate self-reported metadata, static file checks, and historical test outcomes with currently valid evidence, letting stale test runs, silent architectural drift, risk self-downgrades, and unverified host claims pass completion gates while flooding agent contexts. We decouple structural facts from governance authority by tracking a four-dimensional epistemic state-design approval, implementation mapping, verification execution, and ATMS-sliced defeasible validity-for every logical engineering entity, and introduce Bottom-Up Traceable Agentic Engineering (BTAE) and its Engineering Protocol Engine (EPE), pairing an atomic Directory-Merkle Engineering Knowledge Graph (EKG) with a fail-closed Engineering Governance Plane (EGP). EPE derives policy-enforced risk floors and global protected paths from EKG blast radii, assembles bounded contexts with fail-closed caching, enforces Ed25519 approvals and time-bounded ADR waivers, and binds JUnit artifacts to SHA-256 manifests, ATMS slices separating undercut from rebutted failures, and hash-chain audit logs. Evaluated on the self-hosted 7,338-LOC EPE repository (426 nodes, 368 tests) and a 620-trial fault-injection benchmark (14 families, 560 adversarial + 60 valid), EPE achieves 10/10 byte-identical rebuilds in 132.2 ms (57.5 ms incremental), lowers conditional false acceptance from 49.5% (Git+CI+static stack B3) to 11.1% (95% CI 8.7-13.9) under anchored policy boundaries (25.4% with local risk floors) with 0/60 false rejections on valid workflows, compresses contexts by 97.6% vs. full repo, and shrinks ATMS slices by 78.9%, while quantifying 15/15 lazy-loading blocks.",
+        "authors": [
+          "Zhengshuai Yang",
+          "Changyun Li"
+        ],
+        "primary_category": "cs.SE",
+        "categories": [
+          "cs.SE",
+          "cs.AI"
+        ],
+        "published_at": "2026-11-30T08:04:20Z",
+        "updated_at": "2026-11-30T08:04:20Z",
+        "abs_url": "https://arxiv.org/abs/2611.40640",
+        "pdf_url": "https://arxiv.org/pdf/2611.40640",
+        "source": "arxiv",
+        "fetched_at": "2026-12-01T17:03:17.331990Z"
+      },
+      "signal": {
+        "arxiv_id": "2611.40640",
+        "hf_daily": false,
+        "hf_upvotes": 0,
+        "hf_url": null,
+        "has_code": true,
+        "code_url": null,
+        "code_source": "paper_text",
+        "github_stars": 0,
+        "github_forks": 0,
+        "repo_updated_at": null,
+        "github_trending": false,
+        "semantic_scholar_id": null,
+        "citation_count": 0,
+        "influential_citation_count": 0,
+        "fields_of_study": [],
+        "external_ids": {},
+        "top_institution": false,
+        "institutions": [],
+        "top_conference": null,
+        "matched_keywords": [
+          "agent",
+          "workflow",
+          "serving",
+          "benchmark"
+        ],
+        "signal_sources": {
+          "code": "paper_text"
+        },
+        "warnings": [
+          "External signal enrichment disabled; set AI_RESEARCH_EXTERNAL_SIGNALS=1 to enable."
+        ],
+        "extra": {}
+      },
+      "total_score": 10,
+      "score_breakdown": {
+        "institution_background": 0,
+        "hf_daily": 0,
+        "hf_upvotes": 0,
+        "top_conference": 0,
+        "code_available": 2,
+        "practitioner_relevance": 4,
+        "semantic_scholar_citations": 0,
+        "open_source_heat": 0,
+        "arxiv_category_weight": 2,
+        "novelty_or_duplicate": 1,
+        "recent_topic_repeat": -1,
+        "safety_ethics_governance": 2
+      },
+      "score_reasons": [
+        "Code or executable artifact signal",
+        "Practitioner keywords: agent, workflow, serving, benchmark",
+        "arXiv category weight: cs.SE",
+        "No duplicate title in candidate pool",
+        "Recent topic repeat penalty: agents",
+        "Safety/ethics/governance keywords: governance, risk"
+      ],
+      "selected_reason": "Code or executable artifact signal; Practitioner keywords: agent, workflow, serving, benchmark; arXiv category weight: cs.SE; No duplicate title in candidate pool; Recent topic repeat penalty: agents; Safety/ethics/governance keywords: governance, risk",
+      "matched_keywords": [
+        "agent",
+        "workflow",
+        "serving",
+        "benchmark",
+        "agents"
+      ],
+      "topic": "Agents and Tool Use",
+      "topic_slug": "agents",
+      "confidence_level": "high",
+      "selection_tier": "mention",
+      "rank": 19,
+      "repeat_guard_status": "new",
+      "previous_seen_date": null,
+      "previous_seen_section": null,
+      "repeat_guard_reason": "selected as mention"
+    },
+    {
+      "paper": {
+        "id": "2611.40429",
+        "arxiv_id": "2611.40429",
+        "title": "Molecular Strings for LLM Reasoning: Unit-Query Alignment and Representational Locality as Design Principles",
+        "abstract": "Molecular strings interface chemical structures with large language models (LLMs), yet the features supporting molecular reasoning remain unclear. We propose two design principles: unit-query alignment, whereby units correspond to queried chemical concepts, and representational locality, whereby structural edits remain local in the string. We instantiate both in LAUGHS, a hierarchy of named moieties with explicit linkers, locants and unit boundaries. In instruction-guided editing, LAUGHS raised exact-match accuracy from 48.4% for SMILES to 67.7%, reaching 78.6% with a locality-preserving variant. Introducing query-aligned units improved substructure recognition while reducing generated tokens by up to 70%. LAUGHS also strengthened property-guided redesign, particularly for complex molecules, and produced more high-scoring trajectories on the harder objectives in oracle-guided optimization. Controlled changes to serialization and naming probe the respective contributions of locality and alignment, supporting them as testable criteria for molecular representation design with potential relevance to other structured scientific data.",
+        "authors": [
+          "Gunwook Nam",
+          "Gaeun Sun",
+          "Yousung Jung"
+        ],
+        "primary_category": "cs.LG",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "published_at": "2026-11-30T04:46:34Z",
+        "updated_at": "2026-11-30T04:46:34Z",
+        "abs_url": "https://arxiv.org/abs/2611.40429",
+        "pdf_url": "https://arxiv.org/pdf/2611.40429",
+        "source": "arxiv",
+        "fetched_at": "2026-12-01T17:03:29.821414Z"
+      },
+      "signal": {
+        "arxiv_id": "2611.40429",
+        "hf_daily": false,
+        "hf_upvotes": 0,
+        "hf_url": null,
+        "has_code": false,
+        "code_url": null,
+        "code_source": null,
+        "github_stars": 0,
+        "github_forks": 0,
+        "repo_updated_at": null,
+        "github_trending": false,
+        "semantic_scholar_id": null,
+        "citation_count": 0,
+        "influential_citation_count": 0,
+        "fields_of_study": [],
+        "external_ids": {},
+        "top_institution": false,
+        "institutions": [],
+        "top_conference": "ACL",
+        "matched_keywords": [
+          "serving",
+          "alignment"
+        ],
+        "signal_sources": {
+          "top_conference": "paper_text"
+        },
+        "warnings": [
+          "External signal enrichment disabled; set AI_RESEARCH_EXTERNAL_SIGNALS=1 to enable."
+        ],
+        "extra": {}
+      },
+      "total_score": 10,
+      "score_breakdown": {
+        "institution_background": 0,
+        "hf_daily": 0,
+        "hf_upvotes": 0,
+        "top_conference": 3,
+        "code_available": 0,
+        "practitioner_relevance": 2,
+        "semantic_scholar_citations": 0,
+        "open_source_heat": 0,
+        "arxiv_category_weight": 2,
+        "novelty_or_duplicate": 1,
+        "recent_topic_repeat": 0,
+        "safety_ethics_governance": 2
+      },
+      "score_reasons": [
+        "Top conference signal: ACL",
+        "Practitioner keywords: serving, alignment",
+        "arXiv category weight: cs.LG",
+        "No duplicate title in candidate pool",
+        "Safety/ethics/governance keywords: alignment"
+      ],
+      "selected_reason": "Top conference signal: ACL; Practitioner keywords: serving, alignment; arXiv category weight: cs.LG; No duplicate title in candidate pool; Safety/ethics/governance keywords: alignment",
+      "matched_keywords": [
+        "serving",
+        "alignment",
+        "reasoning"
+      ],
+      "topic": "Reasoning and Planning",
+      "topic_slug": "reasoning",
+      "confidence_level": "high",
+      "selection_tier": "mention",
+      "rank": 20,
+      "repeat_guard_status": "new",
+      "previous_seen_date": null,
+      "previous_seen_section": null,
+      "repeat_guard_reason": "selected as mention"
+    },
+    {
+      "paper": {
+        "id": "2611.40311",
+        "arxiv_id": "2611.40311",
+        "title": "Temporal Relational Fingerprint-Guided Normality Learning for Time-Series Anomaly Detection",
+        "abstract": "Effective time series anomaly detection (TSAD) relies on learning discriminative temporal representations that capture the underlying regularities of normal behaviors. However, existing representation-based methods predominantly rely on implicit feature similarities, which may fail to preserve contextual statistical relationships and intrinsic temporal structures. This limitation can obscure subtle anomaly patterns and hinder the characterization of heterogeneous normal behaviors. To address these limitations, we propose ReFi-TS, a novel framework that integrates explicit temporal relational statistical semantics into deep representation learning for TSAD. Specifically, ReFi-TS constructs a five-dimensional Temporal Relational Fingerprint (ReFi) to characterize contextual statistical variations and intrinsic temporal structures for each patch. A bidirectional cross-view alignment mechanism is introduced to preserve these statistical semantics in deep patch representations. Furthermore, a ReFi-guided Comparator establishes correspondence between deep patch representations and statistical normal modes, while soft mode-conditioned hypersphere regularization constrains mode-specific representation distributions. During inference, ReFi-TS derives complementary anomaly evidence from deep representation discrepancy, global ReFi rarity, and local ReFi disaffinity, which is integrated through a two-stage fusion strategy. Extensive experiments on TSB-AD-U and TSB-AD-M demonstrate that ReFi-TS achieves the best performance across all evaluation metrics, improving VUS-PR over the strongest baselines by 7 and 3 percentage points, respectively, with only approximately 0.4M trainable parameters. Code is available at https://github.com/JunxinLu001/ReFi-TS.",
+        "authors": [
+          "Junxin Lu",
+          "Siyan Zhu",
+          "Xingjian Tian",
+          "Zhijun Fang",
+          "Shiliang Sun",
+          "Dan Zeng"
+        ],
+        "primary_category": "cs.CV",
+        "categories": [
+          "cs.CV",
+          "cs.AI"
+        ],
+        "published_at": "2026-11-30T02:54:41Z",
+        "updated_at": "2026-11-30T02:54:41Z",
+        "abs_url": "https://arxiv.org/abs/2611.40311",
+        "pdf_url": "https://arxiv.org/pdf/2611.40311",
+        "source": "arxiv",
+        "fetched_at": "2026-12-01T17:03:42.416000Z"
+      },
+      "signal": {
+        "arxiv_id": "2611.40311",
+        "hf_daily": false,
+        "hf_upvotes": 0,
+        "hf_url": null,
+        "has_code": true,
+        "code_url": null,
+        "code_source": "paper_text",
+        "github_stars": 0,
+        "github_forks": 0,
+        "repo_updated_at": null,
+        "github_trending": false,
+        "semantic_scholar_id": null,
+        "citation_count": 0,
+        "influential_citation_count": 0,
+        "fields_of_study": [],
+        "external_ids": {},
+        "top_institution": false,
+        "institutions": [],
+        "top_conference": null,
+        "matched_keywords": [
+          "inference",
+          "alignment",
+          "evaluation",
+          "code"
+        ],
+        "signal_sources": {
+          "code": "paper_text"
+        },
+        "warnings": [
+          "External signal enrichment disabled; set AI_RESEARCH_EXTERNAL_SIGNALS=1 to enable."
+        ],
+        "extra": {}
+      },
+      "total_score": 10,
+      "score_breakdown": {
+        "institution_background": 0,
+        "hf_daily": 0,
+        "hf_upvotes": 0,
+        "top_conference": 0,
+        "code_available": 2,
+        "practitioner_relevance": 4,
+        "semantic_scholar_citations": 0,
+        "open_source_heat": 0,
+        "arxiv_category_weight": 2,
+        "novelty_or_duplicate": 1,
+        "recent_topic_repeat": -1,
+        "safety_ethics_governance": 2
+      },
+      "score_reasons": [
+        "Code or executable artifact signal",
+        "Practitioner keywords: inference, alignment, evaluation, code",
+        "arXiv category weight: cs.CV",
+        "No duplicate title in candidate pool",
+        "Recent topic repeat penalty: evaluation",
+        "Safety/ethics/governance keywords: alignment"
+      ],
+      "selected_reason": "Code or executable artifact signal; Practitioner keywords: inference, alignment, evaluation, code; arXiv category weight: cs.CV; No duplicate title in candidate pool; Recent topic repeat penalty: evaluation; Safety/ethics/governance keywords: alignment",
+      "matched_keywords": [
+        "inference",
+        "alignment",
+        "evaluation",
+        "code",
+        "eval",
+        "metric"
+      ],
+      "topic": "Benchmarks and Evaluation",
+      "topic_slug": "evaluation",
+      "confidence_level": "high",
+      "selection_tier": "mention",
+      "rank": 21,
+      "repeat_guard_status": "new",
+      "previous_seen_date": null,
+      "previous_seen_section": null,
+      "repeat_guard_reason": "selected as mention"
+    },
+    {
+      "paper": {
+        "id": "2611.41777",
+        "arxiv_id": "2611.41777",
+        "title": "From Overhead to Memory: Consolidating Visual Evidence into Timestamps for Temporal-Aware Token Compression in Streaming Video LLMs",
+        "abstract": "Streaming video Large Language Models (LLMs) attend to growing visual histories, increasing Key--Value (KV) cache and per-frame attention cost with video length and threatening real-time processing. Recent video LLMs introduce textual timestamps, which improve temporal grounding but further strain the token budget. Existing pruning retains selected visual tokens from each frame, discarding evidence while leaving timestamps underused as memory. We instead view compression as evidence consolidation: discarded visual information should survive in retained visual tokens and timestamps, without training or additional long-term KV-cache positions. To make retained visual tokens effective evidence carriers, we propose CoverFold, a causal pruner that protects temporal changes, selects representatives spanning diverse visual content, and folds similar discarded features into them. To preserve fine details folding may obscure, we further introduce Timestamp Evidence Consolidation (TEC), a plug-and-play module that exploits the frozen LLM's existing timestamp-attention pathway to transfer original dropped-token evidence into timestamps before eviction. Together with CoverFold, it improves Charades-STA mIoU by 9.03 over NovaCov at 12.5% retention, reaching 94.7% of unpruned accuracy, with 6.7% extra per-step latency at one hour. Our full approach achieves 4.6X faster per-frame processing than unpruned inference at 10 minutes and supports hour-long streams with only 14.44 GiB of GPU memory. Code will be released at https://github.com/JiaqiLi404/TEC.",
+        "authors": [
+          "Jiaqi Li",
+          "Guangming Wang",
+          "Shuntian Zheng",
+          "Xiaoman Lu",
+          "Hoang Hai Pham",
+          "Shuyan Zhang",
+          "Yue Wen",
+          "Yixian Shen",
+          "Yongbo Chen",
+          "Sai Gu",
+          "Hesheng Wang",
+          "Yu Guan"
+        ],
+        "primary_category": "cs.CV",
+        "categories": [
+          "cs.CV"
+        ],
+        "published_at": "2026-11-30T18:12:27Z",
+        "updated_at": "2026-11-30T18:12:27Z",
+        "abs_url": "https://arxiv.org/abs/2611.41777",
+        "pdf_url": "https://arxiv.org/pdf/2611.41777",
+        "source": "arxiv",
+        "fetched_at": "2026-12-01T17:02:18.124281Z"
+      },
+      "signal": {
+        "arxiv_id": "2611.41777",
+        "hf_daily": false,
+        "hf_upvotes": 0,
+        "hf_url": null,
+        "has_code": true,
+        "code_url": null,
+        "code_source": "paper_text",
+        "github_stars": 0,
+        "github_forks": 0,
+        "repo_updated_at": null,
+        "github_trending": false,
+        "semantic_scholar_id": null,
+        "citation_count": 0,
+        "influential_citation_count": 0,
+        "fields_of_study": [],
+        "external_ids": {},
+        "top_institution": false,
+        "institutions": [],
+        "top_conference": null,
+        "matched_keywords": [
+          "inference",
+          "latency",
+          "compression",
+          "code",
+          "memory"
+        ],
+        "signal_sources": {
+          "code": "paper_text"
+        },
+        "warnings": [
+          "External signal enrichment disabled; set AI_RESEARCH_EXTERNAL_SIGNALS=1 to enable."
+        ],
+        "extra": {}
+      },
+      "total_score": 9,
+      "score_breakdown": {
+        "institution_background": 0,
+        "hf_daily": 0,
+        "hf_upvotes": 0,
+        "top_conference": 0,
+        "code_available": 2,
+        "practitioner_relevance": 4,
+        "semantic_scholar_citations": 0,
+        "open_source_heat": 0,
+        "arxiv_category_weight": 2,
+        "novelty_or_duplicate": 1,
+        "recent_topic_repeat": 0,
+        "safety_ethics_governance": 0
+      },
+      "score_reasons": [
+        "Code or executable artifact signal",
+        "Practitioner keywords: inference, latency, compression, code, memory",
+        "arXiv category weight: cs.CV",
+        "No duplicate title in candidate pool"
+      ],
+      "selected_reason": "Code or executable artifact signal; Practitioner keywords: inference, latency, compression, code, memory; arXiv category weight: cs.CV; No duplicate title in candidate pool",
+      "matched_keywords": [
+        "inference",
+        "latency",
+        "compression",
+        "code",
+        "memory",
+        "cache"
+      ],
+      "topic": "Systems and Deployment",
+      "topic_slug": "systems",
+      "confidence_level": "medium",
+      "selection_tier": "mention",
+      "rank": 22,
+      "repeat_guard_status": "new",
+      "previous_seen_date": null,
+      "previous_seen_section": null,
+      "repeat_guard_reason": "selected as mention"
+    },
+    {
+      "paper": {
+        "id": "2611.41696",
+        "arxiv_id": "2611.41696",
+        "title": "Platonic Reasoning: Open-World Multimodal Reasoning Without Training on Paired Data",
+        "abstract": "Science records the world in many modalities beyond language, from brain activity to physical simulations, and self-supervised encoders learn rich representations of them. Understanding what these encoders learn requires reasoning in language, but multimodal reasoning relies on large amounts of paired data that most modalities will never have. We introduce \\emph{Platonic Reasoning}, which lets a language model reason about a modality without training any network on paired data. Platonic Reasoning needs four ingredients: a frozen encoder of the modality, the {\\em anchor}, unpaired text about the modality, a generalist language model, and a few pairs. We prove that the anchor bounds how well any text encoder can align with it, and that every anchor admits a \\emph{Platonic JEPA} that reaches this bound, trained on text alone with \\emph{Platonic views}. \\emph{Platonic View Search} (PVS) finds these views automatically: our 109M-parameter Platonic JEPA, trained on Wikipedia alone, aligns with DINOv2 better than language models of up to 284B parameters. One linear map aligns the anchor with the Platonic JEPA and enables retrieval from text. Two recipes turn this alignment into reasoning: a language model fine-tuned on text alone to decode Platonic JEPA embeddings, or in-context learning with no training. With only 10 pairs, Platonic Reasoning answers blind open questions about physical simulations far better than the latest open-weight vision--language models (VLMs), Qwen3.8 and Gemma~4, even when these VLMs are fine-tuned on the same pairs, and the gap grows when the anchor chooses which samples to label. Platonic Reasoning also leads on the dynamics of single runs and captions sleep EEG and simulations better than the best fine-tuned VLM, opening a path to reason in language about the modalities of science that will never be paired with text.",
+        "authors": [
+          "Randall Balestriero",
+          "Yann LeCun"
+        ],
+        "primary_category": "cs.AI",
+        "categories": [
+          "cs.AI",
+          "cs.CL",
+          "cs.CV",
+          "stat.AP"
+        ],
+        "published_at": "2026-11-30T17:31:59Z",
+        "updated_at": "2026-11-30T17:31:59Z",
+        "abs_url": "https://arxiv.org/abs/2611.41696",
+        "pdf_url": "https://arxiv.org/pdf/2611.41696",
+        "source": "arxiv",
+        "fetched_at": "2026-12-01T17:02:18.124706Z"
+      },
+      "signal": {
+        "arxiv_id": "2611.41696",
+        "hf_daily": false,
+        "hf_upvotes": 0,
+        "hf_url": null,
+        "has_code": false,
+        "code_url": null,
+        "code_source": null,
+        "github_stars": 0,
+        "github_forks": 0,
+        "repo_updated_at": null,
+        "github_trending": false,
+        "semantic_scholar_id": null,
+        "citation_count": 0,
+        "influential_citation_count": 0,
+        "fields_of_study": [],
+        "external_ids": {},
+        "top_institution": false,
+        "institutions": [],
+        "top_conference": null,
+        "matched_keywords": [
+          "retrieval",
+          "alignment",
+          "code",
+          "multimodal"
+        ],
+        "signal_sources": {},
+        "warnings": [
+          "External signal enrichment disabled; set AI_RESEARCH_EXTERNAL_SIGNALS=1 to enable."
+        ],
+        "extra": {}
+      },
+      "total_score": 9,
+      "score_breakdown": {
+        "institution_background": 0,
+        "hf_daily": 0,
+        "hf_upvotes": 0,
+        "top_conference": 0,
+        "code_available": 0,
+        "practitioner_relevance": 4,
+        "semantic_scholar_citations": 0,
+        "open_source_heat": 0,
+        "arxiv_category_weight": 2,
+        "novelty_or_duplicate": 1,
+        "recent_topic_repeat": 0,
+        "safety_ethics_governance": 2
+      },
+      "score_reasons": [
+        "Practitioner keywords: retrieval, alignment, code, multimodal",
+        "arXiv category weight: cs.AI",
+        "No duplicate title in candidate pool",
+        "Safety/ethics/governance keywords: alignment"
+      ],
+      "selected_reason": "Practitioner keywords: retrieval, alignment, code, multimodal; arXiv category weight: cs.AI; No duplicate title in candidate pool; Safety/ethics/governance keywords: alignment",
+      "matched_keywords": [
+        "retrieval",
+        "alignment",
+        "code",
+        "multimodal",
+        "reasoning",
+        "search"
+      ],
+      "topic": "Reasoning and Planning",
+      "topic_slug": "reasoning",
+      "confidence_level": "medium",
+      "selection_tier": "mention",
+      "rank": 23,
+      "repeat_guard_status": "new",
+      "previous_seen_date": null,
+      "previous_seen_section": null,
+      "repeat_guard_reason": "selected as mention"
+    },
+    {
+      "paper": {
+        "id": "2611.41642",
+        "arxiv_id": "2611.41642",
+        "title": "MIKASA-Robo-MMM: Evaluating Memory in Mobile Manipulation",
+        "abstract": "A household robot moving between work areas often needs to remember what it saw in one place to decide what to do in another. Many vision-language-action (VLA) policies use only the current observation, and evaluations of memory-augmented VLAs have focused largely on tabletop manipulation. We introduce MIKASA-Robo-MMM (Memory in Mobile Manipulation), a benchmark that tests whether a robot can use an earlier observation to guide a later action as it moves through a simulated kitchen. In one task, for example, the robot must remember which of four drawers it closed so it can reopen the same one after putting an apple on a plate at the far end of the counter. We generated 6{,}000 demonstrations with task-specific motion planners and used them to fine-tune five VLAs with different memory mechanisms and a memoryless VLA that served as the control. HAMLET, the strongest memory-augmented policy, achieved a mean success rate of 10.7\\%, compared with 1.8\\% for the control. HAMLET outperformed the control on three tasks, while every policy failed all 100 trials on each of the other three. These tasks motivate new memory mechanisms for mobile manipulation, particularly for remembering the order of objects or how many times to repeat an action after a visual cue disappears. Code, data, and videos are available at https://mikasa-robo-mmm.github.io./",
+        "authors": [
+          "Georgii Volovikov",
+          "Dair Nurtayev",
+          "Egor Cherepanov",
+          "Aleksandr I. Panov",
+          "Alexey K. Kovalev"
+        ],
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO",
+          "cs.AI",
+          "cs.LG"
+        ],
+        "published_at": "2026-11-30T17:05:07Z",
+        "updated_at": "2026-11-30T17:05:07Z",
+        "abs_url": "https://arxiv.org/abs/2611.41642",
+        "pdf_url": "https://arxiv.org/pdf/2611.41642",
+        "source": "arxiv",
+        "fetched_at": "2026-12-01T17:02:18.125063Z"
+      },
+      "signal": {
+        "arxiv_id": "2611.41642",
+        "hf_daily": false,
+        "hf_upvotes": 0,
+        "hf_url": null,
+        "has_code": false,
+        "code_url": null,
+        "code_source": null,
+        "github_stars": 0,
+        "github_forks": 0,
+        "repo_updated_at": null,
+        "github_trending": false,
+        "semantic_scholar_id": null,
+        "citation_count": 0,
+        "influential_citation_count": 0,
+        "fields_of_study": [],
+        "external_ids": {},
+        "top_institution": true,
+        "institutions": [
+          "Apple"
+        ],
+        "top_conference": null,
+        "matched_keywords": [
+          "evaluation",
+          "benchmark",
+          "code",
+          "vision-language",
+          "memory"
+        ],
+        "signal_sources": {
+          "institution_background": "paper_text"
+        },
+        "warnings": [
+          "External signal enrichment disabled; set AI_RESEARCH_EXTERNAL_SIGNALS=1 to enable."
+        ],
+        "extra": {}
+      },
+      "total_score": 9,
+      "score_breakdown": {
+        "institution_background": 3,
+        "hf_daily": 0,
+        "hf_upvotes": 0,
+        "top_conference": 0,
+        "code_available": 0,
+        "practitioner_relevance": 4,
+        "semantic_scholar_citations": 0,
+        "open_source_heat": 0,
+        "arxiv_category_weight": 2,
+        "novelty_or_duplicate": 1,
+        "recent_topic_repeat": -1,
+        "safety_ethics_governance": 0
+      },
+      "score_reasons": [
+        "Top institution signal: Apple",
+        "Practitioner keywords: evaluation, benchmark, code, vision-language, memory",
+        "arXiv category weight: cs.RO",
+        "No duplicate title in candidate pool",
+        "Recent topic repeat penalty: evaluation"
+      ],
+      "selected_reason": "Top institution signal: Apple; Practitioner keywords: evaluation, benchmark, code, vision-language, memory; arXiv category weight: cs.RO; No duplicate title in candidate pool; Recent topic repeat penalty: evaluation",
+      "matched_keywords": [
+        "evaluation",
+        "benchmark",
+        "code",
+        "vision-language",
+        "memory",
+        "eval",
+        "test"
+      ],
+      "topic": "Benchmarks and Evaluation",
+      "topic_slug": "evaluation",
+      "confidence_level": "medium",
+      "selection_tier": "mention",
+      "rank": 24,
+      "repeat_guard_status": "new",
+      "previous_seen_date": null,
+      "previous_seen_section": null,
+      "repeat_guard_reason": "selected as mention"
+    },
+    {
+      "paper": {
+        "id": "2611.41383",
+        "arxiv_id": "2611.41383",
+        "title": "PhoneBench: Phone Agents Ace Existing Benchmarks but Fail Everyday Tasks",
+        "abstract": "Phone-use agents now reach 98% on AndroidWorld and 82% on MobileWorld's GUI tasks, yet the best model we test solves 10.5% of everyday multi-app tasks. We introduce PhoneBench, a benchmark of everyday phone requests on thirteen apps in an Android emulator, including self-hosted open-source stand-ins for Slack, X, Reddit, Instagram, Spotify and Google Drive. Its leaderboard split, PhoneBench-Hard (178 tasks), asks agents to find a phone number, time or name in one app and use it in another while an outdated or look-alike version sits nearby, or to ask the user when the request is ambiguous. Every task is graded by code that checks the requested change and rejects any other, and every checker is tested against executed near-miss end states. On PhoneBench-Hard, the best model's 10.5% is a mean over three tries, and no model solves more than 2.8% of tasks on all three; the best models complete up to 89% of the ordinary steps of multi-app requests but at most 18% of the steps that carry a value. Fine-tuning Qwen3.5-9B on about 3.3K code-graded trajectories from our task generator raises it from 36.3% to 64.1% on AndroidWorld, 8.0% to 44.0% on MobileWorld, 4.7% to 22.2% on VenusBench-Mobile and 0% to 7.9% on PhoneBench-Hard. Our checker tests also find that 32% of MobileWorld GUI tasks and 14% of audited AndroidWorld tasks accept a wrong end state.",
+        "authors": [
+          "Owais Aijaz",
+          "Nikhil Ranjan",
+          "Ahmer Tabassum",
+          "Amish Gupta",
+          "Abhyuday Prasad",
+          "Siddhant Kharbanda",
+          "Aryan Seth",
+          "Atmadeep Banerjee",
+          "Rahul Chhabra"
+        ],
+        "primary_category": "cs.AI",
+        "categories": [
+          "cs.AI",
+          "cs.CL",
+          "cs.HC",
+          "cs.SE"
+        ],
+        "published_at": "2026-11-30T15:19:49Z",
+        "updated_at": "2026-11-30T15:19:49Z",
+        "abs_url": "https://arxiv.org/abs/2611.41383",
+        "pdf_url": "https://arxiv.org/pdf/2611.41383",
+        "source": "arxiv",
+        "fetched_at": "2026-12-01T17:02:39.334463Z"
+      },
+      "signal": {
+        "arxiv_id": "2611.41383",
+        "hf_daily": false,
+        "hf_upvotes": 0,
+        "hf_url": null,
+        "has_code": false,
+        "code_url": null,
+        "code_source": null,
+        "github_stars": 0,
+        "github_forks": 0,
+        "repo_updated_at": null,
+        "github_trending": false,
+        "semantic_scholar_id": null,
+        "citation_count": 0,
+        "influential_citation_count": 0,
+        "fields_of_study": [],
+        "external_ids": {},
+        "top_institution": true,
+        "institutions": [
+          "Google"
+        ],
+        "top_conference": null,
+        "matched_keywords": [
+          "agent",
+          "benchmark",
+          "code",
+          "fine-tuning",
+          "open-source"
+        ],
+        "signal_sources": {
+          "institution_background": "paper_text"
+        },
+        "warnings": [
+          "External signal enrichment disabled; set AI_RESEARCH_EXTERNAL_SIGNALS=1 to enable."
+        ],
+        "extra": {}
+      },
+      "total_score": 9,
+      "score_breakdown": {
+        "institution_background": 3,
+        "hf_daily": 0,
+        "hf_upvotes": 0,
+        "top_conference": 0,
+        "code_available": 0,
+        "practitioner_relevance": 4,
+        "semantic_scholar_citations": 0,
+        "open_source_heat": 0,
+        "arxiv_category_weight": 2,
+        "novelty_or_duplicate": 1,
+        "recent_topic_repeat": -1,
+        "safety_ethics_governance": 0
+      },
+      "score_reasons": [
+        "Top institution signal: Google",
+        "Practitioner keywords: agent, benchmark, code, fine-tuning, open-source",
+        "arXiv category weight: cs.AI",
+        "No duplicate title in candidate pool",
+        "Recent topic repeat penalty: evaluation"
+      ],
+      "selected_reason": "Top institution signal: Google; Practitioner keywords: agent, benchmark, code, fine-tuning, open-source; arXiv category weight: cs.AI; No duplicate title in candidate pool; Recent topic repeat penalty: evaluation",
+      "matched_keywords": [
+        "agent",
+        "benchmark",
+        "code",
+        "fine-tuning",
+        "open-source",
+        "leaderboard",
+        "test"
+      ],
+      "topic": "Benchmarks and Evaluation",
+      "topic_slug": "evaluation",
+      "confidence_level": "medium",
+      "selection_tier": "mention",
+      "rank": 25,
+      "repeat_guard_status": "new",
+      "previous_seen_date": null,
+      "previous_seen_section": null,
+      "repeat_guard_reason": "selected as mention"
+    },
+    {
+      "paper": {
+        "id": "2611.41116",
+        "arxiv_id": "2611.41116",
+        "title": "Reranker Helps, but Not Enough: Towards Strong Poisoning Attacks Against Retrieval-Augmented Generation",
+        "abstract": "Retrieval-Augmented Generation (RAG) augments large language models with external knowledge, which in turn exposes their retrieval corpora to data poisoning risks. However, existing poisoning attacks exhibit limited effectiveness against RAG equipped with a reranker to enhance retrieval quality. Remarkably, this defensive capability requires no adversarial training: a reranker fine-tuned solely on benign, in-domain corpora can effectively filter malicious content. Towards realistic RAG red-teaming, we conclude practical prompt design principles that reveal reranker blind spots. Building on these insights, we introduce the Prompt-Perturbation Poisoning Attack ($\\mathbf{P}^3 \\mathbf{A}$). $\\mathbf{P}^3 \\mathbf{A}$ first employs rule-based prompt engineering to craft initial poisoned texts. It then injects subtle character-level perturbations into these texts, which promotes their ranking by the reranker while maintaining their adversarial effectiveness. These perturbations introduce only about 1% textual change, ensuring the poisoned texts remain natural and readable. Extensive experiments show that $\\mathbf{P}^3 \\mathbf{A}$ achieves strong attack effectiveness and transferability, even when constrained to poisoning a single document. Code is available at https://github.com/YyyxKun/P3A.",
+        "authors": [
+          "Xiaokun Yang",
+          "Jian Liang",
+          "Yesheng Liu",
+          "Xin Xiong",
+          "Ran He",
+          "Tieniu Tan"
+        ],
+        "primary_category": "cs.LG",
+        "categories": [
+          "cs.LG",
+          "cs.CR"
+        ],
+        "published_at": "2026-11-30T12:59:39Z",
+        "updated_at": "2026-11-30T12:59:39Z",
+        "abs_url": "https://arxiv.org/abs/2611.41116",
+        "pdf_url": "https://arxiv.org/pdf/2611.41116",
+        "source": "arxiv",
+        "fetched_at": "2026-12-01T17:02:52.119945Z"
+      },
+      "signal": {
+        "arxiv_id": "2611.41116",
+        "hf_daily": false,
+        "hf_upvotes": 0,
+        "hf_url": null,
+        "has_code": true,
+        "code_url": null,
+        "code_source": "paper_text",
+        "github_stars": 0,
+        "github_forks": 0,
+        "repo_updated_at": null,
+        "github_trending": false,
+        "semantic_scholar_id": null,
+        "citation_count": 0,
+        "influential_citation_count": 0,
+        "fields_of_study": [],
+        "external_ids": {},
+        "top_institution": false,
+        "institutions": [],
+        "top_conference": null,
+        "matched_keywords": [
+          "rag",
+          "retrieval",
+          "code"
+        ],
+        "signal_sources": {
+          "code": "paper_text"
+        },
+        "warnings": [
+          "External signal enrichment disabled; set AI_RESEARCH_EXTERNAL_SIGNALS=1 to enable."
+        ],
+        "extra": {}
+      },
+      "total_score": 9,
+      "score_breakdown": {
+        "institution_background": 0,
+        "hf_daily": 0,
+        "hf_upvotes": 0,
+        "top_conference": 0,
+        "code_available": 2,
+        "practitioner_relevance": 3,
+        "semantic_scholar_citations": 0,
+        "open_source_heat": 0,
+        "arxiv_category_weight": 2,
+        "novelty_or_duplicate": 1,
+        "recent_topic_repeat": -1,
+        "safety_ethics_governance": 2
+      },
+      "score_reasons": [
+        "Code or executable artifact signal",
+        "Practitioner keywords: rag, retrieval, code",
+        "arXiv category weight: cs.LG",
+        "No duplicate title in candidate pool",
+        "Recent topic repeat penalty: rag",
+        "Safety/ethics/governance keywords: risk"
+      ],
+      "selected_reason": "Code or executable artifact signal; Practitioner keywords: rag, retrieval, code; arXiv category weight: cs.LG; No duplicate title in candidate pool; Recent topic repeat penalty: rag; Safety/ethics/governance keywords: risk",
+      "matched_keywords": [
+        "rag",
+        "retrieval",
+        "code",
+        "knowledge"
+      ],
+      "topic": "Retrieval and RAG",
+      "topic_slug": "rag",
+      "confidence_level": "medium",
+      "selection_tier": "mention",
+      "rank": 26,
+      "repeat_guard_status": "new",
+      "previous_seen_date": null,
+      "previous_seen_section": null,
+      "repeat_guard_reason": "selected as mention"
+    }
+  ]
+}
